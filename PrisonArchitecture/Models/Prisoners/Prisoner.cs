@@ -1,8 +1,22 @@
+using PrisonArchitecture.Models.Prison;
+
 namespace PrisonArchitecture.Models.Prisoners;
 
-public class Prisoner(string name, string surname, DateTime dateOfBirth) : PersonAbstract()
+public class Prisoner : PersonAbstract
 {
-    public string Name { get; set; } = name;
-    public string Surname { get; set; } = surname;
-    public DateTime DateOfBirth { get; set; } = dateOfBirth;
+    public Prisoner(string name, string surname, DateTime dateOfBirth) : 
+        base()
+    {
+        Name = name;
+        Surname = surname;
+        DateOfBirth = dateOfBirth;
+    }
+
+    public Cell? Cell { get; set; }
+    public Prison.Prison? Prison { get; set; }
+    
+    public override string ToString()
+    {
+        return $"Prisoner: {Name} {Surname}, DOB: {DateOfBirth.ToShortDateString()}, Prison: {Prison?.Name}, Cell: {Cell?.Id}";
+    }
 }

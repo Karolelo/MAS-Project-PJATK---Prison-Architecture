@@ -13,6 +13,7 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
     public DbSet<Cell> Cells { get; set; }
     public DbSet<Prison> Prisons { get; set; }
     public DbSet<PersonAbstract> Persons { get; set; }
+    public DbSet<Contract> Contracts { get; set; }
 
     public MyDbContext()
     {
@@ -41,6 +42,16 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
         modelBuilder.Entity<Prison>()
             .HasDiscriminator<string>("PrisonType")
             .HasValue<FederalPrison>("FederalPrison");
+
+        modelBuilder.Entity<Contract>()
+            .HasOne(e => e.PrisonWorker)
+            .WithOne(c => c.Contract)
+            .HasForeignKey<Contract>(f=>f.PrisonWorkerId);
+
+        modelBuilder.Entity<Contract>()
+            .HasOne(e => e.Prison)
+            .WithMany(c => c.Contracts)
+            .HasForeignKey(f => f.PrisonId);
     }
     
     public override int SaveChanges()

@@ -30,7 +30,7 @@ partial class Form1
     private void InitializeComponent()
     {
         components = new System.ComponentModel.Container();
-        PrisonerList = new System.Windows.Forms.ListBox();
+        PrisonList = new System.Windows.Forms.ListBox();
         bindingSource1 = new System.Windows.Forms.BindingSource(components);
         ButtonPanel = new System.Windows.Forms.Panel();
         ChooseButton = new System.Windows.Forms.Button();
@@ -38,29 +38,30 @@ partial class Form1
         ButtonPanel.SuspendLayout();
         SuspendLayout();
         // 
-        // PrisonerList
+        // PrisonList
         // 
-        PrisonerList.BackColor = System.Drawing.SystemColors.WindowFrame;
-        PrisonerList.BorderStyle = System.Windows.Forms.BorderStyle.None;
-        PrisonerList.Cursor = System.Windows.Forms.Cursors.WaitCursor;
-        PrisonerList.Dock = System.Windows.Forms.DockStyle.Top;
-        PrisonerList.FormattingEnabled = true;
-        PrisonerList.Location = new System.Drawing.Point(0, 0);
-        PrisonerList.Margin = new System.Windows.Forms.Padding(5);
-        PrisonerList.Name = "PrisonerList";
-        PrisonerList.RightToLeft = System.Windows.Forms.RightToLeft.No;
-        PrisonerList.Size = new System.Drawing.Size(800, 340);
-        PrisonerList.TabIndex = 0;
-        PrisonerList.UseWaitCursor = true;
+        PrisonList.BackColor = System.Drawing.SystemColors.WindowFrame;
+        PrisonList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+        PrisonList.Cursor = System.Windows.Forms.Cursors.Default;
+        PrisonList.DataSource = bindingSource1;
+        PrisonList.Dock = System.Windows.Forms.DockStyle.Top;
+        PrisonList.FormattingEnabled = true;
+        PrisonList.Location = new System.Drawing.Point(0, 0);
+        PrisonList.Margin = new System.Windows.Forms.Padding(5);
+        PrisonList.Name = "PrisonList";
+        PrisonList.RightToLeft = System.Windows.Forms.RightToLeft.No;
+        PrisonList.Size = new System.Drawing.Size(808, 480);
+        PrisonList.TabIndex = 0;
+        PrisonList.SelectedIndexChanged += PrisonList_SelectedIndexChanged;
         // 
         // ButtonPanel
         // 
         ButtonPanel.BackColor = System.Drawing.Color.Silver;
         ButtonPanel.Controls.Add(ChooseButton);
         ButtonPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-        ButtonPanel.Location = new System.Drawing.Point(0, 340);
+        ButtonPanel.Location = new System.Drawing.Point(0, 480);
         ButtonPanel.Name = "ButtonPanel";
-        ButtonPanel.Size = new System.Drawing.Size(800, 110);
+        ButtonPanel.Size = new System.Drawing.Size(808, 2);
         ButtonPanel.TabIndex = 1;
         // 
         // ChooseButton
@@ -72,15 +73,14 @@ partial class Form1
         ChooseButton.TabIndex = 0;
         ChooseButton.Text = "Wybierz";
         ChooseButton.UseVisualStyleBackColor = false;
-        ChooseButton.Click += ChooseButton_Click;
         // 
         // Form1
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        ClientSize = new System.Drawing.Size(800, 450);
+        ClientSize = new System.Drawing.Size(808, 482);
         Controls.Add(ButtonPanel);
-        Controls.Add(PrisonerList);
+        Controls.Add(PrisonList);
         Text = "Form1";
         ((System.ComponentModel.ISupportInitialize)bindingSource1).EndInit();
         ButtonPanel.ResumeLayout(false);
@@ -93,7 +93,7 @@ partial class Form1
 
     private System.Windows.Forms.BindingSource bindingSource1;
 
-    private System.Windows.Forms.ListBox PrisonerList;
+    private System.Windows.Forms.ListBox PrisonList;
 
     #endregion
 }

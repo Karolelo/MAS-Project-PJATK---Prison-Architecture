@@ -18,5 +18,6 @@ public abstract class PersonAbstract : BasicEntity
     {
         get =>(int)(DateTime.Now.Subtract(DateOfBirth).TotalDays / 365);
     }
+    //TODO zrobić adnotacje tutaj AgeAnnotation
     public DateTime DateOfBirth { get; set; }
 }

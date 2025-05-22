@@ -16,9 +16,9 @@ public abstract class Prison : BasicEntity
     public int NumberOfPrisoners {
         get => Prisoners.Count;   
     }
-    public List<Prisoner> Prisoners = new List<Prisoner>();
-    List<Contract> PrisonWorkers = new List<Contract>();
-    List<Cell> Cells = new List<Cell>();
+    public List<Prisoner> Prisoners { get; set; } = new List<Prisoner>();
+    public List<Contract> Contracts = new List<Contract>();
+    public List<Cell> Cells { get; set; } = new List<Cell>();
 
     protected Prison(string name, Address address, int capacity)
     {
@@ -36,25 +36,39 @@ public abstract class Prison : BasicEntity
     public abstract void AddPrisoner(Prisoner prisoner,bool assignToCell = true);
     public abstract void ReleasePrisoner(Prisoner prisoner);
     
-    public abstract void CreateCell();
-    public abstract void DestroyCell(int cellId);
+    public abstract void CreateCell(int maxCapacity);
+    public abstract void DestroyCell(Cell cell);
     
     public abstract void AssignPrisonerToCell(Prisoner prisoner,Cell cell);
-    public abstract void ChangePrisonerCell(Prisoner prisoner,Cell cell);
+    public abstract void ChangePrisonerCell(Prisoner prisoner,Cell cell,bool setNull = false);
     public abstract void AddContract(Contract contract);
     public abstract void RemoveContract(Contract contract);
 
     public virtual void HirePrisonWorker(PrisonWorker prisonWorker,int salary)
     {
-        if (!PrisonWorkers.Select(e => e.PrisonWorker).Contains(prisonWorker))
+        if (!Contracts.Select(e => e.PrisonWorker).Contains(prisonWorker))
         {
-            PrisonWorkers.Add(new Contract(this, prisonWorker, salary));
+            new Contract(this, prisonWorker, salary);
         }
     }
 
     public virtual void FirePrisonWorker(PrisonWorker prisonWorker)
     {
-        PrisonWorkers.RemoveAll(e => e.PrisonWorker == prisonWorker);
+        var contract = Contracts.FirstOrDefault(c => c.PrisonWorker == prisonWorker);
+        if (contract != null)
+        {
+            contract.Terminate();
+        }
+    }
+    
+    public override string ToString()
+    {
+        return $"Prison: {Name}\n" +
+               $"Address: {(Address != null ? Address.ToString() : "No address")}\n" +
+               $"Capacity: {Capacity}\n" +
+               $"Number of Prisoners: {NumberOfPrisoners}\n" +
+               $"Number of Cells: {Cells.Count}\n" +
+               $"Number of Active Contracts: {Contracts.Count}";
     }
     
 }    
