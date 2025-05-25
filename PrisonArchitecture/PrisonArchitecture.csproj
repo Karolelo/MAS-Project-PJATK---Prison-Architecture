@@ -27,11 +27,14 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Update="Form1.cs">
+      <Compile Update="MainForm.cs">
         <SubType>Form</SubType>
       </Compile>
-      <Compile Update="Controls\ListOfPrisons.cs">
+      <Compile Update="Controls\PrisonList.cs">
         <SubType>UserControl</SubType>
+      </Compile>
+      <Compile Update="Forms\PrisonInfoForm.cs">
+        <SubType>Form</SubType>
       </Compile>
     </ItemGroup>
 

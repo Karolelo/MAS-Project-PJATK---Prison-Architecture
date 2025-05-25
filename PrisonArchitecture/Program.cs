@@ -1,7 +1,10 @@
 using NLog;
+using PrisonArchitecture.DbContext;
+using PrisonArchitecture.Interfaces;
 using PrisonArchitecture.Models.Prison;
 using PrisonArchitecture.Models.Prisoners;
 using PrisonArchitecture.Models.Workers;
+using PrisonArchitecture.Repos;
 using PrisonArchitecture.Utilities;
 using Logger = PrisonArchitecture.Utilities.Logger;
 
@@ -26,7 +29,7 @@ static class Program
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            Application.Run(new MainForm());
         }
         catch (Exception e)
         {
