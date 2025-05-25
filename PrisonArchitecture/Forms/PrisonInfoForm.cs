@@ -14,8 +14,17 @@ public partial class PrisonInfoForm : Form
 
     private void PrisonInfoForm_Load(object sender, EventArgs e)
     {
-        label1.Text = $"Prison: {_prison.Name}";
+        labelNamePrison.Text = $"Prison: {_prison.Name}";
+        labelNamePrison.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+        labelAddress.Text = _prison.Address?.ToString() ?? "Secret";
+        labelEmployeeNum.Text = $"Employee number: {_prison.Contracts.Count}";
+        labelPrsionType.Text = $"Prison is {_prison.GetType().Name}";
     }
 
-    
+
+    private void buttonBack_Click(object sender, EventArgs e)
+    {
+        new MainForm().Show();
+        Close();
+    }
 }

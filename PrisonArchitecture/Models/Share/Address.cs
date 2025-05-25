@@ -16,4 +16,9 @@ public class Address: BasicEntity
         City = city;
         Zip = zip;
     }
+
+    public override string ToString()
+    {
+        return $"Address: {Street}, {City}, {Zip}";
+    }
 }

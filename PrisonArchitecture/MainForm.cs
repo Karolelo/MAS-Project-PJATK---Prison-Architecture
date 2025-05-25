@@ -1,4 +1,5 @@
 using PrisonArchitecture.Controls;
+using PrisonArchitecture.Forms;
 using PrisonArchitecture.Models.Prison;
 
 namespace PrisonArchitecture;
@@ -33,7 +34,9 @@ public partial class MainForm : Form
     {
         if (selectedPrison != null)
         {
-            MessageBox.Show($"Selected prison: {selectedPrison.Name}");
+            var prisonInfoForm = new PrisonInfoForm(selectedPrison);
+            this.Close();
+            prisonInfoForm.Show();
         }
         else
         {

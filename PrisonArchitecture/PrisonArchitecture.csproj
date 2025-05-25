@@ -36,6 +36,9 @@
       <Compile Update="Forms\PrisonInfoForm.cs">
         <SubType>Form</SubType>
       </Compile>
+      <Compile Update="Forms\HireForm.cs">
+        <SubType>Form</SubType>
+      </Compile>
     </ItemGroup>
 
 </Project>
