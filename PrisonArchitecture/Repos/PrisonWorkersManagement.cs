@@ -31,4 +31,13 @@ public class PrisonWorkersManagement : IPrisonWorkersManagement
             .AsTracking()
             .ToList();
     }
+
+    public ICollection<PrisonWorker> GetPrisonWorkersWithoutJob()
+    {
+        return GetPrisonWorkers()
+            .Where(e=>e.Contract==null)
+            .ToList();
+    }
+
+   
 }

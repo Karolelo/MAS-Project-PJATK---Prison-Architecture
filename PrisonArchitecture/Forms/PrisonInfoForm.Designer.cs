@@ -31,7 +31,6 @@ partial class PrisonInfoForm
     /// </summary>
     private void InitializeComponent()
     {
-        System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PrisonInfoForm));
         tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
         buttonFire = new System.Windows.Forms.Button();
         buttonBack = new System.Windows.Forms.Button();
@@ -94,6 +93,7 @@ partial class PrisonInfoForm
         buttonHire.TabIndex = 2;
         buttonHire.Text = "Hire employee";
         buttonHire.UseVisualStyleBackColor = false;
+        buttonHire.Click += buttonHire_Click;
         // 
         // labelNamePrison
         // 
@@ -144,7 +144,6 @@ partial class PrisonInfoForm
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        BackgroundImage = ((System.Drawing.Image)resources.GetObject("$this.BackgroundImage"));
         ClientSize = new System.Drawing.Size(818, 522);
         Controls.Add(labelAddress);
         Controls.Add(labelPrsionType);

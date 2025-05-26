@@ -35,7 +35,6 @@ public partial class MainForm : Form
         if (selectedPrison != null)
         {
             var prisonInfoForm = new PrisonInfoForm(selectedPrison);
-            this.Close();
             prisonInfoForm.Show();
         }
         else

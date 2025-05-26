@@ -27,4 +27,10 @@ public partial class PrisonInfoForm : Form
         new MainForm().Show();
         Close();
     }
+
+    private void buttonHire_Click(object sender, EventArgs e)
+    {
+        this.Close();
+        new HireForm(_prison).Show();
+    }
 }

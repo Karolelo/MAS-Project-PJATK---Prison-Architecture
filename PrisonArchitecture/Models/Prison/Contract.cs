@@ -34,7 +34,7 @@ public class Contract : BasicEntity
         Prison.AddContract(this);
         PrisonWorker.AddContract(this);
     }
-
+    //TODO spytać czy to jest okey 
     public void Terminate()
     {
         PrisonWorker.RemoveContract();

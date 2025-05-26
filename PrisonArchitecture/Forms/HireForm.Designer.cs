@@ -40,8 +40,13 @@ partial class HireForm
         buttonBack = new System.Windows.Forms.Button();
         errorProvider1 = new System.Windows.Forms.ErrorProvider(components);
         panel1 = new System.Windows.Forms.Panel();
+        listView1 = new System.Windows.Forms.ListView();
+        Name = new System.Windows.Forms.ColumnHeader();
+        Surname = new System.Windows.Forms.ColumnHeader();
+        HasGunLicences = new System.Windows.Forms.ColumnHeader();
         tableLayoutPanel1.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
+        panel1.SuspendLayout();
         SuspendLayout();
         // 
         // textBox1
@@ -55,7 +60,7 @@ partial class HireForm
         // label1
         // 
         label1.BackColor = System.Drawing.Color.Transparent;
-        label1.Font = new System.Drawing.Font("Segoe UI Semibold", 7.2000003F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)238));
+        label1.Font = new System.Drawing.Font("Segoe UI Semibold", 1.8874371F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)238));
         label1.ForeColor = System.Drawing.Color.Orange;
         label1.Location = new System.Drawing.Point(34, 143);
         label1.Name = "label1";
@@ -67,13 +72,14 @@ partial class HireForm
         // buttonHire
         // 
         buttonHire.BackColor = System.Drawing.Color.Orange;
-        buttonHire.Font = new System.Drawing.Font("Segoe UI", 9F);
+        buttonHire.Font = new System.Drawing.Font("Segoe UI", 2.3592963F);
         buttonHire.Location = new System.Drawing.Point(3, 3);
         buttonHire.Name = "buttonHire";
         buttonHire.Size = new System.Drawing.Size(267, 73);
         buttonHire.TabIndex = 2;
         buttonHire.Text = "Hire";
         buttonHire.UseVisualStyleBackColor = false;
+        buttonHire.Click += buttonHire_Click;
         // 
         // tableLayoutPanel1
         // 
@@ -95,13 +101,14 @@ partial class HireForm
         // buttonBack
         // 
         buttonBack.BackColor = System.Drawing.Color.Orange;
-        buttonBack.Font = new System.Drawing.Font("Segoe UI", 9F);
+        buttonBack.Font = new System.Drawing.Font("Segoe UI", 2.3592963F);
         buttonBack.Location = new System.Drawing.Point(276, 82);
         buttonBack.Name = "buttonBack";
         buttonBack.Size = new System.Drawing.Size(287, 70);
         buttonBack.TabIndex = 3;
         buttonBack.Text = "Back";
         buttonBack.UseVisualStyleBackColor = false;
+        buttonBack.Click += buttonBack_Click;
         // 
         // errorProvider1
         // 
@@ -109,27 +116,59 @@ partial class HireForm
         // 
         // panel1
         // 
+        panel1.BackColor = System.Drawing.Color.Transparent;
+        panel1.Controls.Add(listView1);
         panel1.Location = new System.Drawing.Point(497, 1);
         panel1.Name = "panel1";
         panel1.Size = new System.Drawing.Size(333, 399);
         panel1.TabIndex = 4;
+        // 
+        // listView1
+        // 
+        listView1.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { Name, Surname, HasGunLicences });
+        listView1.Location = new System.Drawing.Point(2, 1);
+        listView1.Name = "listView1";
+        listView1.Size = new System.Drawing.Size(331, 397);
+        listView1.TabIndex = 0;
+        listView1.UseCompatibleStateImageBehavior = false;
+        // 
+        // Name
+        // 
+        Name.Name = "Name";
+        // 
+        // Surname
+        // 
+        Surname.Name = "Surname";
+        // 
+        // HasGunLicences
+        // 
+        HasGunLicences.Name = "HasGunLicences";
         // 
         // HireForm
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         BackgroundImage = ((System.Drawing.Image)resources.GetObject("$this.BackgroundImage"));
-        ClientSize = new System.Drawing.Size(828, 554);
+        ClientSize = new System.Drawing.Size(840, 602);
         Controls.Add(panel1);
         Controls.Add(tableLayoutPanel1);
         Controls.Add(label1);
         Controls.Add(textBox1);
+        Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
         Text = "HireForm";
+        Load += HireForm_Load;
         tableLayoutPanel1.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
+        panel1.ResumeLayout(false);
         ResumeLayout(false);
         PerformLayout();
     }
+
+    private System.Windows.Forms.ColumnHeader Name;
+    private System.Windows.Forms.ColumnHeader Surname;
+    private System.Windows.Forms.ColumnHeader HasGunLicences;
+
+    private System.Windows.Forms.ListView listView1;
 
     private System.Windows.Forms.ErrorProvider errorProvider1;
     private System.Windows.Forms.Panel panel1;
