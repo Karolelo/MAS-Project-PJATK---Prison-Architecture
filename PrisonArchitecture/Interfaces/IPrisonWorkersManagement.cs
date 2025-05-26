@@ -7,5 +7,5 @@ public interface IPrisonWorkersManagement
 {
     ICollection<Prison> GetPrisons();
     ICollection<PrisonWorker>  GetPrisonWorkers();
-    
+    ICollection<PrisonWorker> GetPrisonWorkersWithoutJob();
 }

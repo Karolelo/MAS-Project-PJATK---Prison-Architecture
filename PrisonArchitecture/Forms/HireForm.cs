@@ -1,20 +1,67 @@
 using PrisonArchitecture.Interfaces;
 using PrisonArchitecture.Models.Prison;
+using PrisonArchitecture.Models.Workers;
 using PrisonArchitecture.Repos;
-
+using Logger = PrisonArchitecture.Utilities.Logger;
 namespace PrisonArchitecture.Forms;
 
 public partial class HireForm : Form
 {
     private readonly Prison _prison;
     private readonly IPrisonWorkersManagement _prisonWorkersManagement;
+    private ListViewItem _lastCheckedItem = null;
+    private PrisonWorker _selectedWorker = null;
     public HireForm(Prison prison)
     {
         InitializeComponent();
         _prison = prison;
         _prisonWorkersManagement = new PrisonWorkersManagement();
+
+        listView1.ItemCheck += (s, e) =>
+        {
+            if (_lastCheckedItem != null && _lastCheckedItem != listView1.Items[e.Index])
+            {
+                _lastCheckedItem.Checked = false;
+            }
+
+            _lastCheckedItem = listView1.Items[e.Index];
+            var selectedItem = listView1.Items[e.Index];
+            this._selectedWorker = (PrisonWorker)selectedItem.Tag;
+
+        };
     }
 
+    private void LoadWorkers()
+    {
+        listView1.Clear();
+        var workers = _prisonWorkersManagement.GetPrisonWorkersWithoutJob();
+
+        foreach (var worker in workers)
+        {
+            var item = new ListViewItem(worker.Name);
+            item.SubItems.Add(worker.Surname.ToString());
+            item.SubItems.Add(worker.Age.ToString());
+            if (worker is Guard)
+            {
+                item.SubItems.Add("Guard");
+            }
+            else if (worker is ArmedGuard)
+            {
+                item.SubItems.Add("Armed Guard");
+            }
+            else if (worker is AdministrationWorker)
+            {
+                item.SubItems.Add("Administration Worker");
+            }
+            else
+            {
+                item.SubItems.Add("Unknown");
+            }
+
+            item.Tag = worker;
+            listView1.Items.Add(item);
+        }
+    }
 
     private void buttonBack_Click(object sender, EventArgs e)
     {
@@ -22,19 +69,36 @@ public partial class HireForm : Form
         Close();
     }
 
-    private void HireForm_Load(object sender, EventArgs e)
-    {
-        this.label1.Font = new System.Drawing.Font("Segoe UI", 16F);
-        this.buttonHire.Font = new System.Drawing.Font("Segoe UI", 16F);
-        this.buttonBack.Font = new System.Drawing.Font("Segoe UI", 16F);
-    }
-
-    private loadWorkers()
-    {
-        
-    }
     private void buttonHire_Click(object sender, EventArgs e)
     {
-        throw new System.NotImplementedException();
+        bool hasError = false;
+        errorProvider1.Clear();
+        if (_selectedWorker == null)
+        {
+            errorProvider1.SetError(buttonHire, "You must select a worker to hire.");
+        }
+        
+        if (string.IsNullOrEmpty(textBoxSalary.Text) || !int.TryParse(textBoxSalary.Text, out int salary))
+        {
+            errorProvider1.SetError(textBoxSalary, "Salary must be a valid number.");
+            hasError = true;
+        }
+        else if (salary < PrisonWorker.MinSalary)
+        {
+            errorProvider1.SetError(textBoxSalary, $"Salary must be at least {PrisonWorker.MinSalary}.");
+            hasError = true;
+        }
+
+        if(hasError)
+        {
+            Logger.Warning("Can't Hire worker");
+        }
+
+        new Contract(_prison, _selectedWorker, int.Parse(textBoxSalary.Text));
+        textBoxSalary.Clear();
+        _selectedWorker = null;
+        LoadWorkers();
+        Logger.Info($"Hired worker: {_selectedWorker.Name} {_selectedWorker.Surname} with salary {textBoxSalary.Text}");
+        MessageBox.Show("Successfully hired worker!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 }

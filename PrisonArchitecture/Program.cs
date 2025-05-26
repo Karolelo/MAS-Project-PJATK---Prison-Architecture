@@ -21,11 +21,18 @@ static class Program
         try
         {   //Logi są tam gdzie execi, czyli w debug, ciężko z ich przeniesieniem przez to, żę tam DDL się wywołuje
             LogManager.Setup().LoadConfigurationFromFile("NLog.config");
-            
+
             /*//Tests
             Prison prison = new FederalPrison("Bronks",100);
             PrisonWorker prisonWorker = new Guard("Bla","asdad",DateTime.Now-TimeSpan.FromDays(1000));*/
-            
+
+            //Database seeding
+            /*using (var dbContext = new MyDbContext())
+            {
+                IDatabaseSeeder databaseSeeder = new DatabaseSeeder(dbContext);
+                databaseSeeder.SeedAsync().GetAwaiter().GetResult();
+            }*/
+
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();

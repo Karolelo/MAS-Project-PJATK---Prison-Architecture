@@ -31,53 +31,53 @@ partial class PrisonInfoForm
     /// </summary>
     private void InitializeComponent()
     {
-        tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-        buttonFire = new System.Windows.Forms.Button();
-        buttonBack = new System.Windows.Forms.Button();
-        buttonHire = new System.Windows.Forms.Button();
-        labelNamePrison = new System.Windows.Forms.Label();
-        labelEmployeeNum = new System.Windows.Forms.Label();
-        labelPrsionType = new System.Windows.Forms.Label();
-        labelAddress = new System.Windows.Forms.Label();
+        tableLayoutPanel1 = new TableLayoutPanel();
+        buttonFire = new Button();
+        buttonBack = new Button();
+        buttonHire = new Button();
+        labelNamePrison = new Label();
+        labelEmployeeNum = new Label();
+        labelPrsionType = new Label();
+        labelAddress = new Label();
         tableLayoutPanel1.SuspendLayout();
         SuspendLayout();
         // 
         // tableLayoutPanel1
         // 
-        tableLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
+        tableLayoutPanel1.BackColor = Color.Transparent;
         tableLayoutPanel1.ColumnCount = 3;
-        tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40.179718F));
-        tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 59.820282F));
-        tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 233F));
+        tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40.179718F));
+        tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 59.820282F));
+        tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 233F));
         tableLayoutPanel1.Controls.Add(buttonFire, 0, 0);
         tableLayoutPanel1.Controls.Add(buttonBack, 1, 1);
         tableLayoutPanel1.Controls.Add(buttonHire, 2, 0);
-        tableLayoutPanel1.Location = new System.Drawing.Point(0, 298);
+        tableLayoutPanel1.Location = new Point(0, 298);
         tableLayoutPanel1.Name = "tableLayoutPanel1";
         tableLayoutPanel1.RowCount = 2;
-        tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-        tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-        tableLayoutPanel1.Size = new System.Drawing.Size(800, 151);
+        tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+        tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+        tableLayoutPanel1.Size = new Size(800, 151);
         tableLayoutPanel1.TabIndex = 0;
         // 
         // buttonFire
         // 
-        buttonFire.BackColor = System.Drawing.Color.SandyBrown;
-        buttonFire.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)((byte)64)), ((int)((byte)64)), ((int)((byte)64)));
-        buttonFire.Location = new System.Drawing.Point(3, 3);
+        buttonFire.BackColor = Color.SandyBrown;
+        buttonFire.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
+        buttonFire.Location = new Point(3, 3);
         buttonFire.Name = "buttonFire";
-        buttonFire.Size = new System.Drawing.Size(221, 69);
+        buttonFire.Size = new Size(221, 69);
         buttonFire.TabIndex = 0;
         buttonFire.Text = "Fire employee";
         buttonFire.UseVisualStyleBackColor = false;
         // 
         // buttonBack
         // 
-        buttonBack.BackColor = System.Drawing.Color.SandyBrown;
-        buttonBack.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)((byte)64)), ((int)((byte)64)), ((int)((byte)64)));
-        buttonBack.Location = new System.Drawing.Point(230, 78);
+        buttonBack.BackColor = Color.SandyBrown;
+        buttonBack.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
+        buttonBack.Location = new Point(230, 78);
         buttonBack.Name = "buttonBack";
-        buttonBack.Size = new System.Drawing.Size(333, 69);
+        buttonBack.Size = new Size(333, 69);
         buttonBack.TabIndex = 1;
         buttonBack.Text = "Back";
         buttonBack.UseVisualStyleBackColor = false;
@@ -85,11 +85,11 @@ partial class PrisonInfoForm
         // 
         // buttonHire
         // 
-        buttonHire.BackColor = System.Drawing.Color.SandyBrown;
-        buttonHire.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)((byte)64)), ((int)((byte)64)), ((int)((byte)64)));
-        buttonHire.Location = new System.Drawing.Point(569, 3);
+        buttonHire.BackColor = Color.SandyBrown;
+        buttonHire.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
+        buttonHire.Location = new Point(569, 3);
         buttonHire.Name = "buttonHire";
-        buttonHire.Size = new System.Drawing.Size(228, 69);
+        buttonHire.Size = new Size(228, 69);
         buttonHire.TabIndex = 2;
         buttonHire.Text = "Hire employee";
         buttonHire.UseVisualStyleBackColor = false;
@@ -97,59 +97,61 @@ partial class PrisonInfoForm
         // 
         // labelNamePrison
         // 
-        labelNamePrison.BackColor = System.Drawing.Color.Transparent;
-        labelNamePrison.Font = new System.Drawing.Font("Segoe UI", 12.8F, System.Drawing.FontStyle.Bold);
-        labelNamePrison.ForeColor = System.Drawing.Color.DarkOrange;
-        labelNamePrison.Location = new System.Drawing.Point(53, 9);
+        labelNamePrison.BackColor = Color.Transparent;
+        labelNamePrison.Font = new Font("Segoe UI", 12.8F, FontStyle.Bold);
+        labelNamePrison.ForeColor = Color.DarkOrange;
+        labelNamePrison.Location = new Point(53, 9);
         labelNamePrison.Name = "labelNamePrison";
-        labelNamePrison.Size = new System.Drawing.Size(684, 58);
+        labelNamePrison.Size = new Size(684, 58);
         labelNamePrison.TabIndex = 1;
         labelNamePrison.Text = "label1";
-        labelNamePrison.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+        labelNamePrison.TextAlign = ContentAlignment.TopCenter;
         // 
         // labelEmployeeNum
         // 
-        labelEmployeeNum.BackColor = System.Drawing.Color.Transparent;
-        labelEmployeeNum.ForeColor = System.Drawing.Color.Orange;
-        labelEmployeeNum.Location = new System.Drawing.Point(20, 99);
+        labelEmployeeNum.BackColor = Color.Transparent;
+        labelEmployeeNum.ForeColor = Color.Orange;
+        labelEmployeeNum.Location = new Point(20, 99);
         labelEmployeeNum.Name = "labelEmployeeNum";
-        labelEmployeeNum.Size = new System.Drawing.Size(157, 38);
+        labelEmployeeNum.Size = new Size(157, 38);
         labelEmployeeNum.TabIndex = 2;
         labelEmployeeNum.Text = "Number of employee";
-        labelEmployeeNum.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+        labelEmployeeNum.TextAlign = ContentAlignment.TopCenter;
         // 
         // labelPrsionType
         // 
-        labelPrsionType.BackColor = System.Drawing.Color.Transparent;
-        labelPrsionType.ForeColor = System.Drawing.Color.Orange;
-        labelPrsionType.Location = new System.Drawing.Point(20, 186);
+        labelPrsionType.BackColor = Color.Transparent;
+        labelPrsionType.ForeColor = Color.Orange;
+        labelPrsionType.Location = new Point(20, 186);
         labelPrsionType.Name = "labelPrsionType";
-        labelPrsionType.Size = new System.Drawing.Size(156, 47);
+        labelPrsionType.Size = new Size(156, 47);
         labelPrsionType.TabIndex = 3;
         labelPrsionType.Text = "Prison Type";
-        labelPrsionType.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+        labelPrsionType.TextAlign = ContentAlignment.TopCenter;
         // 
         // labelAddress
         // 
-        labelAddress.BackColor = System.Drawing.Color.Transparent;
-        labelAddress.ForeColor = System.Drawing.Color.Orange;
-        labelAddress.Location = new System.Drawing.Point(585, 86);
+        labelAddress.BackColor = Color.Transparent;
+        labelAddress.ForeColor = Color.Orange;
+        labelAddress.Location = new Point(585, 86);
         labelAddress.Name = "labelAddress";
-        labelAddress.Size = new System.Drawing.Size(151, 100);
+        labelAddress.Size = new Size(151, 100);
         labelAddress.TabIndex = 4;
         labelAddress.Text = "Address";
-        labelAddress.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+        labelAddress.TextAlign = ContentAlignment.TopCenter;
         // 
         // PrisonInfoForm
         // 
-        AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
-        AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        ClientSize = new System.Drawing.Size(818, 522);
+        AutoScaleDimensions = new SizeF(8F, 20F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackgroundImage = Properties.Resources.Prison;
+        ClientSize = new Size(818, 522);
         Controls.Add(labelAddress);
         Controls.Add(labelPrsionType);
         Controls.Add(labelEmployeeNum);
         Controls.Add(labelNamePrison);
         Controls.Add(tableLayoutPanel1);
+        Name = "PrisonInfoForm";
         Text = "PrisonInfoForm";
         Load += PrisonInfoForm_Load;
         tableLayoutPanel1.ResumeLayout(false);
