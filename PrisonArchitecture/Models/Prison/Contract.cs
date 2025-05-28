@@ -1,5 +1,6 @@
 using PrisonArchitecture.DbContext;
 using PrisonArchitecture.Models.Workers;
+using PrisonArchitecture.Utilities;
 
 namespace PrisonArchitecture.Models.Prison;
 
@@ -16,9 +17,7 @@ public class Contract : BasicEntity
     public DateTime StartDate { get; set; }
     public DateTime? EndDate { get; set; }
 
-    private readonly Microsoft.EntityFrameworkCore.DbContext _context = new MyDbContext();
-    
-    //Tutaj nie było innej opcji, niestety musiałem zrobić ten konstruktor, żeby EF mi zmapował encje
+    private readonly Microsoft.EntityFrameworkCore.DbContext _context = DbContextProvider.Context;
     protected Contract()
     {
         
@@ -33,16 +32,13 @@ public class Contract : BasicEntity
         PrisonWorkerId = prisonWorker.Id;
         
         Prison.AddContract(this);
-        //PrisonWorker.AddContract(this);
+        _context.SaveChanges();
         
     }
     //TODO spytać czy to jest okey 
     public void Terminate()
     {
-        PrisonWorker.RemoveContract();
-        Prison.RemoveContract(this);
-        
-        EndDate = DateTime.Now;
+        _context.Remove(this);
         _context.SaveChanges();
     }
     

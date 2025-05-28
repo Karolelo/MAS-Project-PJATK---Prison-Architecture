@@ -38,17 +38,19 @@ partial class FireForm
         columnHeaderSalary = new System.Windows.Forms.ColumnHeader();
         columnHeaderType = new System.Windows.Forms.ColumnHeader();
         BackButton = new System.Windows.Forms.Button();
+        panel1 = new System.Windows.Forms.Panel();
+        panel1.SuspendLayout();
         SuspendLayout();
         // 
         // FireButton
         // 
         FireButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right));
         FireButton.BackColor = System.Drawing.Color.Orange;
-        FireButton.Font = new System.Drawing.Font("Segoe UI", 3.6864002F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)238));
+        FireButton.Font = new System.Drawing.Font("Segoe UI", 0.61847544F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)238));
         FireButton.ForeColor = System.Drawing.Color.Black;
-        FireButton.Location = new System.Drawing.Point(45, 281);
+        FireButton.Location = new System.Drawing.Point(47, 35);
         FireButton.Name = "FireButton";
-        FireButton.Size = new System.Drawing.Size(333, 71);
+        FireButton.Size = new System.Drawing.Size(405, 80);
         FireButton.TabIndex = 0;
         FireButton.Text = "Fire";
         FireButton.UseVisualStyleBackColor = false;
@@ -56,16 +58,17 @@ partial class FireForm
         // 
         // listView1
         // 
-        listView1.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right));
         listView1.CheckBoxes = true;
         listView1.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { columnHeaderName, columnHeaderSurmane, columnHeaderSalary, columnHeaderType });
+        listView1.Dock = System.Windows.Forms.DockStyle.Right;
         listView1.FullRowSelect = true;
         listView1.GridLines = true;
-        listView1.Location = new System.Drawing.Point(512, 17);
+        listView1.Location = new System.Drawing.Point(528, 0);
         listView1.Name = "listView1";
-        listView1.Size = new System.Drawing.Size(300, 472);
+        listView1.Size = new System.Drawing.Size(302, 570);
         listView1.TabIndex = 1;
         listView1.UseCompatibleStateImageBehavior = false;
+        listView1.View = System.Windows.Forms.View.Details;
         // 
         // columnHeaderName
         // 
@@ -75,41 +78,59 @@ partial class FireForm
         // columnHeaderSurmane
         // 
         columnHeaderSurmane.Name = "columnHeaderSurmane";
+        columnHeaderSurmane.Text = "Surname";
         // 
         // columnHeaderSalary
         // 
         columnHeaderSalary.Name = "columnHeaderSalary";
+        columnHeaderSalary.Text = "Salary";
         // 
         // columnHeaderType
         // 
         columnHeaderType.Name = "columnHeaderType";
+        columnHeaderType.Text = "Type";
         // 
         // BackButton
         // 
         BackButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right));
+        BackButton.AutoSize = true;
         BackButton.BackColor = System.Drawing.Color.Orange;
-        BackButton.Font = new System.Drawing.Font("Segoe UI", 3.6864002F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)238));
+        BackButton.Font = new System.Drawing.Font("Segoe UI", 0.61847544F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)238));
         BackButton.ForeColor = System.Drawing.Color.Black;
-        BackButton.Location = new System.Drawing.Point(45, 376);
+        BackButton.Location = new System.Drawing.Point(47, 141);
         BackButton.Name = "BackButton";
-        BackButton.Size = new System.Drawing.Size(333, 71);
+        BackButton.Size = new System.Drawing.Size(405, 80);
         BackButton.TabIndex = 2;
         BackButton.Text = "Back";
         BackButton.UseVisualStyleBackColor = false;
         BackButton.Click += BackButton_Click;
         // 
+        // panel1
+        // 
+        panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right));
+        panel1.Controls.Add(BackButton);
+        panel1.Controls.Add(FireButton);
+        panel1.Location = new System.Drawing.Point(0, 307);
+        panel1.MaximumSize = new System.Drawing.Size(700, 300);
+        panel1.Name = "panel1";
+        panel1.Size = new System.Drawing.Size(522, 251);
+        panel1.TabIndex = 3;
+        // 
         // FireForm
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        ClientSize = new System.Drawing.Size(814, 506);
-        Controls.Add(BackButton);
+        ClientSize = new System.Drawing.Size(830, 570);
+        Controls.Add(panel1);
         Controls.Add(listView1);
-        Controls.Add(FireButton);
         Text = "FireForm";
         FormClosed += FireForm_FormClosed;
+        panel1.ResumeLayout(false);
+        panel1.PerformLayout();
         ResumeLayout(false);
     }
+
+    private System.Windows.Forms.Panel panel1;
 
     private System.Windows.Forms.ColumnHeader columnHeaderName;
     private System.Windows.Forms.ColumnHeader columnHeaderSurmane;

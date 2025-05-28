@@ -17,6 +17,7 @@ public partial class FireForm : Form
         InitializeComponent();
         _prison = prison;
         _prisonWorkersManagement = new PrisonWorkersManagement();
+        LoadWorkers();
         listView1.ItemCheck += (s, e) =>
         {
             if (_lastCheckedItem != null && _lastCheckedItem != listView1.Items[e.Index])
@@ -31,13 +32,13 @@ public partial class FireForm : Form
 
     private void LoadWorkers()
     {
-        var list = _prisonWorkersManagement.GetPrisonWorkersWithoutJob();
-
+       
+        var list = _prisonWorkersManagement.GetPrisonWorkersFromPrison(_prison);
         foreach (var worker in list)
         {
             var item = new ListViewItem(worker.Name);
             item.SubItems.Add(worker.Surname);
-            item.SubItems.Add(worker.Salary.ToString());
+            item.SubItems.Add(worker.Contract.Salary.ToString());
             if (worker is Guard)
             {
                 item.SubItems.Add("Guard");
@@ -55,12 +56,15 @@ public partial class FireForm : Form
                 item.SubItems.Add("Unknown");
             }
             
+            
+            item.Tag = worker;
             listView1.Items.Add(item);
         }
     }
     private void button1_Click(object sender, EventArgs e)
     {
         _prison.FirePrisonWorker(_selectedWorker);
+        MessageBox.Show("Successfully fired worker!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
         RestartForm();
     }
 

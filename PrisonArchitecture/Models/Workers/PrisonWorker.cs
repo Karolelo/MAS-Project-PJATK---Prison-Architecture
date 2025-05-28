@@ -6,7 +6,6 @@ namespace PrisonArchitecture.Models.Workers;
 public class PrisonWorker : PersonAbstract
 {
     public Contract? Contract { get; private set; }
-    public int Salary { get; private set; }
     public static int MinSalary { get; private set; } = 1000;
 
     private readonly Microsoft.EntityFrameworkCore.DbContext _context = new MyDbContext();
@@ -20,10 +19,6 @@ public class PrisonWorker : PersonAbstract
 
     public void AddContract(Contract contract)
     {
-        /*if (this.Contract != null)
-        {
-            return;
-        }*/
         if (contract.Salary < MinSalary)
         {
             throw new ArgumentException($"Salary can't be less than {MinSalary}");
@@ -34,15 +29,16 @@ public class PrisonWorker : PersonAbstract
             throw new ArgumentException("Worker already has contract");
         }
         Contract = contract;
-        Salary = contract.Salary;
         _context.SaveChanges();
     }
 
     public void RemoveContract()
     {
-        this.Contract = null;
-        Salary = 0;
-        _context.SaveChanges();
+        if (Contract == null)
+        {
+            throw new ArgumentException("Worker doesn't have contract");
+        }
+        Contract.Terminate();
     }
     
 
@@ -63,6 +59,6 @@ public class PrisonWorker : PersonAbstract
     
     public override string ToString()
     {
-        return $"PrisonWorker: {Name} {Surname}, DOB: {DateOfBirth.ToShortDateString()}, Salary: {Salary}";
+        return $"PrisonWorker: {Name} {Surname}, DOB: {DateOfBirth.ToShortDateString()}";
     }
 }

@@ -3,12 +3,13 @@ using PrisonArchitecture.DbContext;
 using PrisonArchitecture.Interfaces;
 using PrisonArchitecture.Models.Prison;
 using PrisonArchitecture.Models.Workers;
+using PrisonArchitecture.Utilities;
 
 namespace PrisonArchitecture.Repos;
 
 public class PrisonWorkersManagement : IPrisonWorkersManagement
 {
-    private readonly MyDbContext _context = new MyDbContext();
+    private readonly Microsoft.EntityFrameworkCore.DbContext _context = DbContextProvider.Context;
     private static  DbSet<Prison> Prisons;
     private static DbSet<PrisonWorker> Workers;
 
@@ -39,14 +40,13 @@ public class PrisonWorkersManagement : IPrisonWorkersManagement
             .Where(e=>e.Contract==null)
             .ToList();
     }
-
+    //Tutaj chyba średnio
     public ICollection<PrisonWorker> GetPrisonWorkersFromPrison(Prison selectedPrison)
     {
         return GetPrisonWorkers()
-            .Where(e => e.Contract.Prison == selectedPrison)
+            .Where(e => selectedPrison.Contracts.Contains(e.Contract))
             .ToList();
     }
-    
-    
+
    
 }

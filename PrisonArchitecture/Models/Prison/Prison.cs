@@ -1,8 +1,10 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using PrisonArchitecture.Interfaces;
 using PrisonArchitecture.Models.Prisoners;
 using PrisonArchitecture.Models.Share;
 using PrisonArchitecture.Models.Workers;
+using PrisonArchitecture.Repos;
 
 namespace PrisonArchitecture.Models.Prison;
 [Table("Prison")]
@@ -17,9 +19,9 @@ public abstract class Prison : BasicEntity
         get => Prisoners.Count;   
     }
     public List<Prisoner> Prisoners { get; set; } = new List<Prisoner>();
-    public List<Contract> Contracts = new List<Contract>();
+    public List<Contract> Contracts { get; set; } = new List<Contract>();
     public List<Cell> Cells { get; set; } = new List<Cell>();
-
+    
     protected Prison(string name, Address address, int capacity)
     {
         Name = name;
@@ -48,19 +50,19 @@ public abstract class Prison : BasicEntity
     {
         if (!Contracts.Select(e => e.PrisonWorker).Contains(prisonWorker))
         {
-            new Contract(this, prisonWorker, salary);
+            new Contract(this,prisonWorker,salary);
         }
     }
 
     public virtual void FirePrisonWorker(PrisonWorker prisonWorker)
     {
-        var contract = Contracts.FirstOrDefault(c => c.PrisonWorker == prisonWorker);
+        var contract = Contracts.FirstOrDefault(c => c.PrisonWorkerId == prisonWorker.Id);
         if (contract != null)
         {
             contract.Terminate();
         }
     }
-    
+
     public override string ToString()
     {
         return $"Prison: {Name}\n" +

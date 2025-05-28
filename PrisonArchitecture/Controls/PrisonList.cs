@@ -14,7 +14,7 @@ public partial class PrisonList : UserControl
         InitializeComponent();
         _prisonWorkersManagement = new PrisonWorkersManagement();
         LoadPrisons();
-        //W desinger nie da się ustawić tych eventów .....
+        
         listView1.ItemCheck += (s, e) =>
         {
             if (_lastCheckedItem != null && _lastCheckedItem != listView1.Items[e.Index])
@@ -29,16 +29,6 @@ public partial class PrisonList : UserControl
             PrisonSelected?.Invoke(this, new PrisonEvent(selectedPrison));
             
         };
-        /*listView1.SelectedIndexChanged += (s, e) =>
-        {
-            if (listView1.SelectedItems.Count > 0)
-            {
-                var selectedItem = listView1.SelectedItems[0];
-                var selectedPrison = (Prison)selectedItem.Tag;
-
-                PrisonSelected?.Invoke(this, new PrisonEvent(selectedPrison));
-            }
-        };*/
     }
 
     private void LoadPrisons()

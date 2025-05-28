@@ -1,13 +1,7 @@
 using NLog;
-using PrisonArchitecture.DbContext;
-using PrisonArchitecture.Interfaces;
-using PrisonArchitecture.Models.Prison;
-using PrisonArchitecture.Models.Prisoners;
-using PrisonArchitecture.Models.Workers;
-using PrisonArchitecture.Repos;
-using PrisonArchitecture.Utilities;
-using Logger = PrisonArchitecture.Utilities.Logger;
 
+using Logger = PrisonArchitecture.Utilities.Logger;
+using Microsoft.Extensions.DependencyInjection;
 namespace PrisonArchitecture;
 
 static class Program
@@ -25,7 +19,6 @@ static class Program
             /*//Tests
             Prison prison = new FederalPrison("Bronks",100);
             PrisonWorker prisonWorker = new Guard("Bla","asdad",DateTime.Now-TimeSpan.FromDays(1000));*/
-            
 
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.

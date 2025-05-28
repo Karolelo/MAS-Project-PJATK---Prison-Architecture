@@ -6,6 +6,6 @@ public class AdministrationWorker(string name, string surname, DateTime dateOfBi
    
     public override string ToString()
     {
-        return $"AdministrationWorker: {Name} {Surname}, DOB: {DateOfBirth.ToShortDateString()}, Salary: {Salary}";
+        return $"AdministrationWorker: {Name} {Surname}, DOB: {DateOfBirth.ToShortDateString()}";
     }
 }

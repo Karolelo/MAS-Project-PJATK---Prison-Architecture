@@ -27,6 +27,6 @@ public class Guard(string name, string surname, DateTime dateOfBirth)
     
     public override string ToString()
     {
-        return $"Guard: {Name} {Surname}, DOB: {DateOfBirth.ToShortDateString()}, Salary: {Salary}";
+        return $"Guard: {Name} {Surname}, DOB: {DateOfBirth.ToShortDateString()}";
     }
 }
