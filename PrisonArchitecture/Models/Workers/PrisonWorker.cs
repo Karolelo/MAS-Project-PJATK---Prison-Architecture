@@ -20,6 +20,10 @@ public class PrisonWorker : PersonAbstract
 
     public void AddContract(Contract contract)
     {
+        /*if (this.Contract != null)
+        {
+            return;
+        }*/
         if (contract.Salary < MinSalary)
         {
             throw new ArgumentException($"Salary can't be less than {MinSalary}");

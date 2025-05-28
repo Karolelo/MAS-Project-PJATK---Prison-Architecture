@@ -71,6 +71,7 @@ partial class MainForm
         ClientSize = new System.Drawing.Size(804, 466);
         Controls.Add(tableLayoutPanel1);
         Text = "MainForm";
+        FormClosed += MainForm_FormClosed;
         Load += MainForm_Load;
         tableLayoutPanel1.ResumeLayout(false);
         ResumeLayout(false);

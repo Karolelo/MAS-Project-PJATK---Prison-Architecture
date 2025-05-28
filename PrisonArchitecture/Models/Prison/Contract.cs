@@ -24,6 +24,7 @@ public class Contract : BasicEntity
         
     }
     public Contract(Prison prison, PrisonWorker prisonWorker, int salary) {
+        
         Prison = prison;
         PrisonWorker = prisonWorker;
         Salary = salary;
@@ -32,7 +33,8 @@ public class Contract : BasicEntity
         PrisonWorkerId = prisonWorker.Id;
         
         Prison.AddContract(this);
-        PrisonWorker.AddContract(this);
+        //PrisonWorker.AddContract(this);
+        
     }
     //TODO spytać czy to jest okey 
     public void Terminate()

@@ -3,11 +3,13 @@
 	<s:Boolean x:Key="/Default/ResxEditorPersonal/CheckedGroups/=PrisonArchitecture_002FControls_002FPrisonsList/@EntryIndexRemoved">True</s:Boolean>
 	<s:Boolean x:Key="/Default/ResxEditorPersonal/CheckedGroups/=PrisonArchitecture_002FForm1/@EntryIndexedValue">False</s:Boolean>
 	<s:Boolean x:Key="/Default/ResxEditorPersonal/CheckedGroups/=PrisonArchitecture_002FForm1/@EntryIndexRemoved">True</s:Boolean>
-	<s:Boolean x:Key="/Default/ResxEditorPersonal/CheckedGroups/=PrisonArchitecture_002FForms_002FHireForm/@EntryIndexedValue">False</s:Boolean>
+	<s:Boolean x:Key="/Default/ResxEditorPersonal/CheckedGroups/=PrisonArchitecture_002FForms_002FHireForm/@EntryIndexedValue">True</s:Boolean>
+	
 	
 	
 	<s:Boolean x:Key="/Default/ResxEditorPersonal/CheckedGroups/=PrisonArchitecture_002FForms_002FPrisonInfoForm/@EntryIndexedValue">False</s:Boolean>
 	<s:Boolean x:Key="/Default/ResxEditorPersonal/CheckedGroups/=PrisonArchitecture_002FForms_002FPrisonInfoForm/@EntryIndexRemoved">True</s:Boolean>
+	
 	<s:Boolean x:Key="/Default/ResxEditorPersonal/CheckedGroups/=PrisonArchitecture_002FProperties_002FResources/@EntryIndexedValue">True</s:Boolean>
 	
 	

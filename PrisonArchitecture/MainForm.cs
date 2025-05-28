@@ -36,6 +36,7 @@ public partial class MainForm : Form
         {
             var prisonInfoForm = new PrisonInfoForm(selectedPrison);
             prisonInfoForm.Show();
+            Close();
         }
         else
         {
@@ -45,5 +46,11 @@ public partial class MainForm : Form
                 MessageBoxIcon.Information);
         }
         
+    }
+
+    private void MainForm_FormClosed(object sender, FormClosedEventArgs e)
+    {
+        if (Application.OpenForms.Count == 0)
+            Application.Exit();
     }
 }

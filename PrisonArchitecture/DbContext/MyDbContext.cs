@@ -14,7 +14,10 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
     public DbSet<Prison> Prisons { get; set; }
     public DbSet<PersonAbstract> Persons { get; set; }
     public DbSet<Contract> Contracts { get; set; }
-
+    //Tip jak potem z wyrokami działać 
+    /*odelBuilder.Entity<Contract>()
+    .HasDefaultOrderBy(x => x.CreatedDate.Desc());*/
+    
     public MyDbContext()
     {
         
@@ -22,7 +25,9 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSqlServer("Server=localhost,1433;Database=PrisonDb;User=sa;Password=Haslo1234*;TrustServerCertificate=True;");
+        optionsBuilder.EnableSensitiveDataLogging()
+            .LogTo(Console.WriteLine)
+            .UseSqlServer("Server=localhost,1433;Database=PrisonDb;User=sa;Password=Haslo1234*;TrustServerCertificate=True;");
     }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)

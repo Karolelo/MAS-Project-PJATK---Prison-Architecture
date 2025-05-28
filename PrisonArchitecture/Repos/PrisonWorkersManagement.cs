@@ -22,13 +22,14 @@ public class PrisonWorkersManagement : IPrisonWorkersManagement
     {
         return Prisons
             .AsTracking()
+            .Include(e=>e.Contracts)
             .ToList();
     }
 
     public ICollection<PrisonWorker> GetPrisonWorkers()
-    {
-        return Workers
-            .AsTracking()
+    { 
+        return _context.Set<PrisonWorker>()
+            .Include(w => w.Contract)
             .ToList();
     }
 
@@ -39,5 +40,13 @@ public class PrisonWorkersManagement : IPrisonWorkersManagement
             .ToList();
     }
 
+    public ICollection<PrisonWorker> GetPrisonWorkersFromPrison(Prison selectedPrison)
+    {
+        return GetPrisonWorkers()
+            .Where(e => e.Contract.Prison == selectedPrison)
+            .ToList();
+    }
+    
+    
    
 }

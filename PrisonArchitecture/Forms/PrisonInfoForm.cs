@@ -30,7 +30,19 @@ public partial class PrisonInfoForm : Form
 
     private void buttonHire_Click(object sender, EventArgs e)
     {
-        this.Close();
         new HireForm(_prison).Show();
+        Close();
+    }
+
+    private void PrisonInfoForm_FormClosed(object sender, FormClosedEventArgs e)
+    {
+        if (Application.OpenForms.Count == 0)
+            Application.Exit();
+    }
+
+    private void buttonFire_Click(object sender, EventArgs e)
+    {
+        new FireForm(_prison).Show();
+        Close();
     }
 }
