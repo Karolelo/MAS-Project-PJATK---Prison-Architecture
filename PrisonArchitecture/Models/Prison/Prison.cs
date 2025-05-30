@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using PrisonArchitecture.Interfaces;
+using PrisonArchitecture.Models.Prison.Parking;
 using PrisonArchitecture.Models.Prisoners;
 using PrisonArchitecture.Models.Share;
 using PrisonArchitecture.Models.Workers;
@@ -18,6 +19,8 @@ public abstract class Prison : BasicEntity
     public int NumberOfPrisoners {
         get => Prisoners.Count;   
     }
+
+    public PrisonParking? Parking { get; set; } = null;
     public List<Prisoner> Prisoners { get; set; } = new List<Prisoner>();
     public List<Contract> Contracts { get; set; } = new List<Contract>();
     public List<Cell> Cells { get; set; } = new List<Cell>();

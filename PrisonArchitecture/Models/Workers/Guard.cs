@@ -18,12 +18,6 @@ public class Guard(string name, string surname, DateTime dateOfBirth)
         string numbers = string.Concat(Enumerable.Range(0, 8).Select(_ => random.Next(0, 10).ToString()));
         return $"{letters}{numbers}";
     }
-
-    public void RemoveFromDatabase()
-    {
-        throw new NotImplementedException();
-    }
-
     
     public override string ToString()
     {

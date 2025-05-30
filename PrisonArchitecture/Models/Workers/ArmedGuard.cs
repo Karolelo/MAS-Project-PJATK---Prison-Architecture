@@ -11,6 +11,14 @@ public class ArmedGuard(string name, string surname, DateTime dateOfBirth, strin
         this(guard.Name, guard.Surname, guard.DateOfBirth, gunLicences)
     {
         guard.RemoveFromDatabase();
+        gunLicences = GunLicences;
+        SaveToDatabase();
     }
     
+}
+
+public enum GunLicencesType
+{
+    OnlyPistols,
+    AllGuns
 }

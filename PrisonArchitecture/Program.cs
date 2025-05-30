@@ -2,6 +2,9 @@ using NLog;
 
 using Logger = PrisonArchitecture.Utilities.Logger;
 using Microsoft.Extensions.DependencyInjection;
+using PrisonArchitecture.Models.Prisoners;
+using PrisonArchitecture.Utilities;
+
 namespace PrisonArchitecture;
 
 static class Program
@@ -15,15 +18,13 @@ static class Program
         try
         {   //Logi są tam gdzie execi, czyli w debug, ciężko z ich przeniesieniem przez to, żę tam DDL się wywołuje
             LogManager.Setup().LoadConfigurationFromFile("NLog.config");
-
-            /*//Tests
-            Prison prison = new FederalPrison("Bronks",100);
-            PrisonWorker prisonWorker = new Guard("Bla","asdad",DateTime.Now-TimeSpan.FromDays(1000));*/
+            //Test Sentences zrobić ...
+            
 
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            new MainForm().Show();
+            //new MainForm().Show();
             Application.Run();
         }
         catch (Exception e)

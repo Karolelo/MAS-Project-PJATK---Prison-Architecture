@@ -7,14 +7,14 @@ public class PrisonWorker : PersonAbstract
 {
     public Contract? Contract { get; private set; }
     public static int MinSalary { get; private set; } = 1000;
-
-    private readonly Microsoft.EntityFrameworkCore.DbContext _context = new MyDbContext();
+    
     protected PrisonWorker(string name, string surname, DateTime dateOfBirth) 
         : base()  
     {
         Name = name;
         Surname = surname;
         DateOfBirth = dateOfBirth;
+        SaveToDatabase();
     }
 
     public void AddContract(Contract contract)
@@ -29,7 +29,7 @@ public class PrisonWorker : PersonAbstract
             throw new ArgumentException("Worker already has contract");
         }
         Contract = contract;
-        _context.SaveChanges();
+        SaveToDatabase();
     }
 
     public void RemoveContract()

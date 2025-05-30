@@ -37,13 +37,25 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
             .HasValue<PrisonWorker>("PrisonWorker")
             .HasValue<Guard>("Guard")
             .HasValue<ArmedGuard>("ArmedGuard")
-            .HasValue<AdministrationWorker>("AdministrationWorker");
-        
+            .HasValue<AdministrationWorker>("AdministrationWorker")
+            .HasValue<Prisoner>("Prisoner");
+        modelBuilder.Entity<Prisoner>(entity =>
+        {
+            entity.Property(e => e.TypesOfPrisoner)
+                .HasConversion(
+                    v => string.Join(',', v),
+                    v => new HashSet<TypeOfPrisoner>(v.Split(',', StringSplitOptions.RemoveEmptyEntries)
+                        .Select(x => Enum.Parse<TypeOfPrisoner>(x)))
+                );
+        });
         modelBuilder.Entity<PrisonWorker>().HasBaseType<PersonAbstract>();
         modelBuilder.Entity<Guard>().HasBaseType<PrisonWorker>();
         modelBuilder.Entity<ArmedGuard>().HasBaseType<PrisonWorker>();
         modelBuilder.Entity<AdministrationWorker>().HasBaseType<PrisonWorker>();
-
+        modelBuilder.Entity<Prisoner>().HasBaseType<PersonAbstract>();
+        
+        
+        
         modelBuilder.Entity<Prison>()
             .HasDiscriminator<string>("PrisonType")
             .HasValue<FederalPrison>("FederalPrison");
@@ -57,6 +69,24 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
             .HasOne(e => e.Prison)
             .WithMany(c => c.Contracts)
             .HasForeignKey(f => f.PrisonId);
+
+        modelBuilder.Entity<Prisoner>()
+            .HasMany(p => p.Sentences)
+            .WithOne()
+            .HasForeignKey("PrisonerId");
+        
+        modelBuilder.Entity<Prisoner>()
+            .HasOne(p => p.Prison)
+            .WithMany(p => p.Prisoners);
+        
+        modelBuilder.Entity<Prisoner>()
+            .HasOne(p => p.Cell)
+            .WithMany(c => c.Prisoners);
+        
+        modelBuilder.Entity<Prisoner>()
+            .Navigation(p => p.Sentences)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasField("_sentences");
     }
     
     public override int SaveChanges()
