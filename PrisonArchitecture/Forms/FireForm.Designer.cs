@@ -31,26 +31,26 @@ partial class FireForm
     /// </summary>
     private void InitializeComponent()
     {
-        FireButton = new System.Windows.Forms.Button();
-        listView1 = new System.Windows.Forms.ListView();
-        columnHeaderName = new System.Windows.Forms.ColumnHeader();
-        columnHeaderSurmane = new System.Windows.Forms.ColumnHeader();
-        columnHeaderSalary = new System.Windows.Forms.ColumnHeader();
-        columnHeaderType = new System.Windows.Forms.ColumnHeader();
-        BackButton = new System.Windows.Forms.Button();
-        panel1 = new System.Windows.Forms.Panel();
+        FireButton = new Button();
+        listView1 = new ListView();
+        columnHeaderName = new ColumnHeader();
+        columnHeaderSurmane = new ColumnHeader();
+        columnHeaderSalary = new ColumnHeader();
+        columnHeaderType = new ColumnHeader();
+        BackButton = new Button();
+        panel1 = new Panel();
         panel1.SuspendLayout();
         SuspendLayout();
         // 
         // FireButton
         // 
-        FireButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right));
-        FireButton.BackColor = System.Drawing.Color.Orange;
-        FireButton.Font = new System.Drawing.Font("Segoe UI", 0.61847544F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)238));
-        FireButton.ForeColor = System.Drawing.Color.Black;
-        FireButton.Location = new System.Drawing.Point(47, 35);
+        FireButton.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+        FireButton.BackColor = Color.Orange;
+        FireButton.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 238);
+        FireButton.ForeColor = Color.Black;
+        FireButton.Location = new Point(47, 35);
         FireButton.Name = "FireButton";
-        FireButton.Size = new System.Drawing.Size(405, 80);
+        FireButton.Size = new Size(413, 80);
         FireButton.TabIndex = 0;
         FireButton.Text = "Fire";
         FireButton.UseVisualStyleBackColor = false;
@@ -59,16 +59,16 @@ partial class FireForm
         // listView1
         // 
         listView1.CheckBoxes = true;
-        listView1.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { columnHeaderName, columnHeaderSurmane, columnHeaderSalary, columnHeaderType });
-        listView1.Dock = System.Windows.Forms.DockStyle.Right;
+        listView1.Columns.AddRange(new ColumnHeader[] { columnHeaderName, columnHeaderSurmane, columnHeaderSalary, columnHeaderType });
+        listView1.Dock = DockStyle.Right;
         listView1.FullRowSelect = true;
         listView1.GridLines = true;
-        listView1.Location = new System.Drawing.Point(528, 0);
+        listView1.Location = new Point(528, 0);
         listView1.Name = "listView1";
-        listView1.Size = new System.Drawing.Size(302, 570);
+        listView1.Size = new Size(302, 570);
         listView1.TabIndex = 1;
         listView1.UseCompatibleStateImageBehavior = false;
-        listView1.View = System.Windows.Forms.View.Details;
+        listView1.View = View.Details;
         // 
         // columnHeaderName
         // 
@@ -92,14 +92,14 @@ partial class FireForm
         // 
         // BackButton
         // 
-        BackButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right));
+        BackButton.Anchor = AnchorStyles.Left | AnchorStyles.Right;
         BackButton.AutoSize = true;
-        BackButton.BackColor = System.Drawing.Color.Orange;
-        BackButton.Font = new System.Drawing.Font("Segoe UI", 0.61847544F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)238));
-        BackButton.ForeColor = System.Drawing.Color.Black;
-        BackButton.Location = new System.Drawing.Point(47, 141);
+        BackButton.BackColor = Color.Orange;
+        BackButton.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 238);
+        BackButton.ForeColor = Color.Black;
+        BackButton.Location = new Point(47, 141);
         BackButton.Name = "BackButton";
-        BackButton.Size = new System.Drawing.Size(405, 80);
+        BackButton.Size = new Size(413, 80);
         BackButton.TabIndex = 2;
         BackButton.Text = "Back";
         BackButton.UseVisualStyleBackColor = false;
@@ -107,22 +107,25 @@ partial class FireForm
         // 
         // panel1
         // 
-        panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right));
+        panel1.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+        panel1.BackColor = Color.Transparent;
         panel1.Controls.Add(BackButton);
         panel1.Controls.Add(FireButton);
-        panel1.Location = new System.Drawing.Point(0, 307);
-        panel1.MaximumSize = new System.Drawing.Size(700, 300);
+        panel1.Location = new Point(0, 319);
+        panel1.MaximumSize = new Size(700, 300);
         panel1.Name = "panel1";
-        panel1.Size = new System.Drawing.Size(522, 251);
+        panel1.Size = new Size(530, 251);
         panel1.TabIndex = 3;
         // 
         // FireForm
         // 
-        AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
-        AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        ClientSize = new System.Drawing.Size(830, 570);
+        AutoScaleDimensions = new SizeF(8F, 20F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackgroundImage = Properties.Resources.Fire;
+        ClientSize = new Size(830, 570);
         Controls.Add(panel1);
         Controls.Add(listView1);
+        Name = "FireForm";
         Text = "FireForm";
         FormClosed += FireForm_FormClosed;
         panel1.ResumeLayout(false);

@@ -21,7 +21,7 @@ public class Prisoner : PersonAbstract
         set => _sentences = value; 
     }
 
-    private List<Sentence> _sentences;
+    private List<Sentence> _sentences = new List<Sentence>();
     
     protected Prisoner()
     {
@@ -129,13 +129,13 @@ public class Prisoner : PersonAbstract
 
     public void AddSentence(Sentence sentence)
     {
-        Sentences.Add(sentence);
+        _sentences.Add(sentence);
         UpdateInDatabase();
     }
 
     public void RemoveSentence(Sentence sentence)
     {
-        Sentences.Remove(sentence);
+        _sentences.Remove(sentence);
         sentence.RemoveFromDatabase();
         UpdateInDatabase();
     }

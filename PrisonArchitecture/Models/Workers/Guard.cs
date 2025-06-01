@@ -1,17 +1,33 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Runtime.InteropServices.JavaScript;
+using PrisonArchitecture.Repos;
 
 namespace PrisonArchitecture.Models.Workers;
 
-public class Guard(string name, string surname, DateTime dateOfBirth) 
-    : PrisonWorker(name, surname, dateOfBirth)
+public class Guard: PrisonWorker
 {
-    public void GetGunLicences()
+    [NotMapped] // nie mapuje tego, bo było by to bez sensu 
+    private static readonly HashSet<String> _usedLicences = new PrisonWorkersManagement().GetGunLicencesIds();
+
+    public Guard(string name, string surname, DateTime dateOfBirth) :
+        base(name, surname, dateOfBirth)
     {
-        GenerateGunLicences();
+        SaveToDatabase();
+    }
+    public ArmedGuard GetGunLicencesAndBecomeArmedGuard(bool onlyForPistols = false)
+    {
+        string licences = null;
+        do
+        {
+            licences = GenerateGunLicences(onlyForPistols);
+        }
+        while (!_usedLicences.Add(licences));
+
+        return new ArmedGuard(this, licences,onlyForPistols);
     }
     
     
-    private string GenerateGunLicences()
+    private string GenerateGunLicences(bool onlyForPistols = false)
     {
         var random = new Random();
         string letters = new string(Enumerable.Range(0, 2).Select(_ => (char)random.Next('A', 'Z' + 1)).ToArray());

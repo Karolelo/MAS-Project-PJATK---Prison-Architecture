@@ -11,12 +11,10 @@ public class PrisonWorkersManagement : IPrisonWorkersManagement
 {
     private readonly Microsoft.EntityFrameworkCore.DbContext _context = DbContextProvider.Context;
     private static  DbSet<Prison> Prisons;
-    private static DbSet<PrisonWorker> Workers;
 
     public PrisonWorkersManagement()
     {
         Prisons = _context.Set<Prison>();
-        Workers = _context.Set<PrisonWorker>();
     }
 
     public ICollection<Prison> GetPrisons()
@@ -40,7 +38,6 @@ public class PrisonWorkersManagement : IPrisonWorkersManagement
             .Where(e=>e.Contract==null)
             .ToList();
     }
-    //Tutaj chyba średnio
     public ICollection<PrisonWorker> GetPrisonWorkersFromPrison(Prison selectedPrison)
     {
         return GetPrisonWorkers()
@@ -48,5 +45,8 @@ public class PrisonWorkersManagement : IPrisonWorkersManagement
             .ToList();
     }
 
-   
+    public HashSet<string> GetGunLicencesIds()
+    {
+        return _context.Set<PrisonWorker>().OfType<ArmedGuard>().Select(e => e.GunLicenceId).ToHashSet();
+    }
 }

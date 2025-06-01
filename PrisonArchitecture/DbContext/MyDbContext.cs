@@ -14,9 +14,7 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
     public DbSet<Prison> Prisons { get; set; }
     public DbSet<PersonAbstract> Persons { get; set; }
     public DbSet<Contract> Contracts { get; set; }
-    //Tip jak potem z wyrokami działać 
-    /*odelBuilder.Entity<Contract>()
-    .HasDefaultOrderBy(x => x.CreatedDate.Desc());*/
+    public DbSet<Group> Groups { get; set; }
     
     public MyDbContext()
     {
@@ -73,7 +71,8 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
         modelBuilder.Entity<Prisoner>()
             .HasMany(p => p.Sentences)
             .WithOne()
-            .HasForeignKey("PrisonerId");
+            .HasForeignKey("PrisonerId")
+            .OnDelete(DeleteBehavior.Cascade);
         
         modelBuilder.Entity<Prisoner>()
             .HasOne(p => p.Prison)
@@ -82,11 +81,11 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
         modelBuilder.Entity<Prisoner>()
             .HasOne(p => p.Cell)
             .WithMany(c => c.Prisoners);
-        
+
         modelBuilder.Entity<Prisoner>()
             .Navigation(p => p.Sentences)
-            .UsePropertyAccessMode(PropertyAccessMode.Field)
-            .HasField("_sentences");
+            .UsePropertyAccessMode(PropertyAccessMode.Field);
+
     }
     
     public override int SaveChanges()

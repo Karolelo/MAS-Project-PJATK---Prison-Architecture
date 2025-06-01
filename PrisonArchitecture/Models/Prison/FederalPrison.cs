@@ -10,7 +10,7 @@ namespace PrisonArchitecture.Models.Prison;
 
 public class FederalPrison(string name,int capacity) : Prison(name,capacity)
 {
-    private readonly Microsoft.EntityFrameworkCore.DbContext _context = new MyDbContext();
+   //private readonly Microsoft.EntityFrameworkCore.DbContext _context = new MyDbContext();
     
     public override void AddPrisoner(Prisoner prisoner, bool assignToCell = true)
     {

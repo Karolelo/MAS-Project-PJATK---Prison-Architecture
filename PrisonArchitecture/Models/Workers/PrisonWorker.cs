@@ -14,7 +14,6 @@ public class PrisonWorker : PersonAbstract
         Name = name;
         Surname = surname;
         DateOfBirth = dateOfBirth;
-        SaveToDatabase();
     }
 
     public void AddContract(Contract contract)

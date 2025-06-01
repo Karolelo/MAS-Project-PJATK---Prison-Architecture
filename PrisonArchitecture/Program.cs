@@ -3,6 +3,8 @@ using NLog;
 using Logger = PrisonArchitecture.Utilities.Logger;
 using Microsoft.Extensions.DependencyInjection;
 using PrisonArchitecture.Models.Prisoners;
+using PrisonArchitecture.Models.Workers;
+using PrisonArchitecture.Repos;
 using PrisonArchitecture.Utilities;
 
 namespace PrisonArchitecture;
@@ -19,8 +21,23 @@ static class Program
         {   //Logi są tam gdzie execi, czyli w debug, ciężko z ich przeniesieniem przez to, żę tam DDL się wywołuje
             LogManager.Setup().LoadConfigurationFromFile("NLog.config");
             //Test Sentences zrobić ...
+            /*Guard guard = new Guard("Jan", "Blabla", new DateTime(2010, 10, 10));
+            Guard guard1 = new Guard("Karol", "Blabla", new DateTime(2010, 10, 10));
+            var guard2 = guard.GetGunLicencesAndBecomeArmedGuard();
+            var guard3 = guard1.GetGunLicencesAndBecomeArmedGuard(true);
+            var list = new PrisonWorkersManagement().GetPrisonWorkers().OfType<ArmedGuard>();
+            foreach (PrisonWorker worker in list)
+            {
+                Console.WriteLine(worker.Name);
+            }*/
+            HashSet<TypeOfPrisoner> hashSet = new HashSet<TypeOfPrisoner>();
+            hashSet.Add(TypeOfPrisoner.DangerousPrisoner);
+            hashSet.Add(TypeOfPrisoner.PsychiatricPrisoner);
             
-
+            /*Prisoner prisoner1 = new Prisoner("Karol", "Kowalski", new DateTime(2010, 10, 10),hashSet);
+            prisoner1.AddSentence(new Sentence("Zabicie",new DateTime(2010, 10, 10),10));
+            Console.WriteLine(prisoner1);*/
+           
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();

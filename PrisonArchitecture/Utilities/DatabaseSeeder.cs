@@ -40,14 +40,14 @@ public class DatabaseSeeder(MyDbContext dbContext) : IDatabaseSeeder
 
     private async Task SeedPrisonWorkers()
     {
-        var prisonWorker1 = new ArmedGuard("Jan", "Kowalski", new DateTime(1985, 5, 25), "1234-ABC");
-        var prisonWorker2 = new ArmedGuard("Anna", "Nowak", new DateTime(1990, 3, 15), "5678-DEF");
+        /*var prisonWorker1 = new ArmedGuard("Jan", "Kowalski", new DateTime(1985, 5, 25), "1234-ABC");
+        var prisonWorker2 = new ArmedGuard("Anna", "Nowak", new DateTime(1990, 3, 15), "5678-DEF");*/
         var prisonWorker3 = new AdministrationWorker("Piotr", "Zielinski", new DateTime(1988, 7, 10));
         var prisonWorker4 = new Guard("Katarzyna", "Wojcik", new DateTime(1992, 11, 5));
 
-        await dbContext.AddRangeAsync(new List<PrisonWorker>
+        /*await dbContext.AddRangeAsync(new List<PrisonWorker>
         {
             prisonWorker1, prisonWorker2, prisonWorker3, prisonWorker4
-        });
+        });*/
     }
 }

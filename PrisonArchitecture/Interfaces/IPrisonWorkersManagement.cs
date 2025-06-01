@@ -9,6 +9,6 @@ public interface IPrisonWorkersManagement
     ICollection<PrisonWorker>  GetPrisonWorkers();
     ICollection<PrisonWorker> GetPrisonWorkersWithoutJob();
     ICollection<PrisonWorker> GetPrisonWorkersFromPrison(Prison selectedPrison);
-
+    HashSet<string> GetGunLicencesIds();
 
 }
