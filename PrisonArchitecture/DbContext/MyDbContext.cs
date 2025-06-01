@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using PrisonArchitecture.Forms;
 using PrisonArchitecture.Models;
 using PrisonArchitecture.Models.Prison;
+using PrisonArchitecture.Models.Prison.Parking;
 using PrisonArchitecture.Models.Prisoners;
 using PrisonArchitecture.Models.Workers;
 
@@ -85,6 +86,16 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
         modelBuilder.Entity<Prisoner>()
             .Navigation(p => p.Sentences)
             .UsePropertyAccessMode(PropertyAccessMode.Field);
+        modelBuilder.Entity<Prison>()
+            .HasOne(p => p.Parking)
+            .WithOne(p=>p.Prison)
+            .HasForeignKey<PrisonParking>(p=>p.IdPrison)
+            .OnDelete(DeleteBehavior.SetNull);
+        modelBuilder.Entity<PrisonParking>()
+            .HasMany(c=>c.CarsList)
+            .WithOne()
+            .HasForeignKey("PrisonParkingId")
+            .OnDelete(DeleteBehavior.SetNull);
 
     }
     

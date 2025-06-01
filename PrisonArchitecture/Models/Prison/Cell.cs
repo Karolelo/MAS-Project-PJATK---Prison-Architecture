@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using PrisonArchitecture.Interfaces;
 using PrisonArchitecture.Models.Prisoners;
 
 namespace PrisonArchitecture.Models.Prison;

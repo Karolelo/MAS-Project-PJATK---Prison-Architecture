@@ -1,5 +1,7 @@
 using System.Diagnostics.Eventing.Reader;
+using System.Globalization;
 using System.Security.Cryptography;
+using CsvHelper;
 using Microsoft.EntityFrameworkCore;
 using PrisonArchitecture.DbContext;
 using PrisonArchitecture.Models.Prisoners;
@@ -11,7 +13,7 @@ namespace PrisonArchitecture.Models.Prison;
 public class FederalPrison(string name,int capacity) : Prison(name,capacity)
 {
    //private readonly Microsoft.EntityFrameworkCore.DbContext _context = new MyDbContext();
-    
+   private readonly Microsoft.EntityFrameworkCore.DbContext _context = DbContextProvider.Context;
     public override void AddPrisoner(Prisoner prisoner, bool assignToCell = true)
     {
         ArgumentNullException.ThrowIfNull(prisoner);
@@ -77,7 +79,6 @@ public class FederalPrison(string name,int capacity) : Prison(name,capacity)
         {
             var cell = new Cell(maxCapacity, this);
             _context.Add(cell);
-            Cells.Add(cell);
             _context.SaveChanges();
         }
         catch (Exception e)
@@ -159,6 +160,36 @@ public class FederalPrison(string name,int capacity) : Prison(name,capacity)
         }
     }
 
+    public override void DestroyPrisonWithCells()
+    {
+        if (Prisoners.Count > 0)
+            throw new Exception("Cannot delete prison because it still has prisoners.");
+        
+        if (Contracts.Count > 0)
+            throw new Exception("Cannot delete prison because it still has active contracts.");
+
+        var context = DbContextProvider.Context;
+
+        try
+        {
+            foreach (var cell in Cells.ToList())
+            {
+                DestroyCell(cell);
+            }
+            Address?.RemoveFromDatabase();
+            context.Remove(this);
+            context.SaveChanges(); 
+
+            Logger.Info($"Prison '{Name}' has been successfully deleted from the database.");
+        }
+        catch (Exception e)
+        {
+            Logger.Error("Error during deleting prison", e);
+            throw;
+        }
+    }
+
+
     public override void AddContract(Contract contract)
     {
         if (!Contracts.Contains(contract))
@@ -174,6 +205,46 @@ public class FederalPrison(string name,int capacity) : Prison(name,capacity)
         {
             Contracts.Remove(contract);
             _context.SaveChanges();
+        }
+    }
+    
+    public void ReportToFederalBureau(string filePath = "../../../FederalReports/FederalReport.csv")
+    {
+        try
+        {
+
+            using (var writer = new StreamWriter(filePath))
+            using (var csv = new CsvWriter(writer, CultureInfo.InvariantCulture))
+            {
+                var prisonReport = new
+                {
+                    PrisonName = Name,
+                    Capacity = Capacity,
+                    NumberOfPrisoners = Prisoners.Count,
+                    NumberOfCells = Cells.Count,
+                    ActiveContracts = Contracts.Count
+                };
+
+                csv.WriteRecords(new[] { prisonReport });
+                
+                csv.NextRecord();
+                
+                var cellReports = Cells.Select(cell => new 
+                {
+                    CellId = cell.Id,
+                    MaxCapacity = cell.MaxCapacity,
+                    PrisonerCount = cell.Prisoners.Count
+                });
+
+                csv.WriteRecords(cellReports);
+            }
+
+            Logger.Info($"Report has been successfully generated at {filePath}");
+        }
+        catch (Exception e)
+        {
+            Logger.Error("Error during generating the report to federal bureau", e);
+            throw;
         }
     }
 }

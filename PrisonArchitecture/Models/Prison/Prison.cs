@@ -6,6 +6,7 @@ using PrisonArchitecture.Models.Prisoners;
 using PrisonArchitecture.Models.Share;
 using PrisonArchitecture.Models.Workers;
 using PrisonArchitecture.Repos;
+using PrisonArchitecture.Utilities;
 
 namespace PrisonArchitecture.Models.Prison;
 [Table("Prison")]
@@ -48,6 +49,8 @@ public abstract class Prison : BasicEntity
     public abstract void ChangePrisonerCell(Prisoner prisoner,Cell cell,bool setNull = false);
     public abstract void AddContract(Contract contract);
     public abstract void RemoveContract(Contract contract);
+    
+    public abstract void DestroyPrisonWithCells();
 
     public virtual void HirePrisonWorker(PrisonWorker prisonWorker,int salary)
     {
@@ -65,7 +68,6 @@ public abstract class Prison : BasicEntity
             contract.Terminate();
         }
     }
-
     public override string ToString()
     {
         return $"Prison: {Name}\n" +

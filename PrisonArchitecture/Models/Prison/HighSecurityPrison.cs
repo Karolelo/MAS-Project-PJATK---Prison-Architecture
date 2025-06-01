@@ -1,16 +1,23 @@
+using System.ComponentModel.DataAnnotations;
 using PrisonArchitecture.Models.Prisoners;
 using PrisonArchitecture.Models.Share;
+using PrisonArchitecture.Utilities;
 
 namespace PrisonArchitecture.Models.Prison;
 
 public class HighSecurityPrison : Prison, IHighSecurityPrison
 {
+    [Range(1, 5)]
+    private int _securityLevel;
+    private readonly Microsoft.EntityFrameworkCore.DbContext _context = DbContextProvider.Context;
     public HighSecurityPrison(string name, Address address, int capacity) : base(name, address, capacity)
     {
+        _securityLevel = 1;
     }
 
     public HighSecurityPrison(string name, int capacity) : base(name, capacity)
     {
+        _securityLevel = 1;
     }
 
     public override void AddPrisoner(Prisoner prisoner, bool assignToCell = true)
@@ -18,45 +25,202 @@ public class HighSecurityPrison : Prison, IHighSecurityPrison
         if (!prisoner.TypesOfPrisoner.Contains(TypeOfPrisoner.DangerousPrisoner))
             throw new Exception("Prisoner isn't dangerous");
         
+        if(prisoner.LevelOfDanger > _securityLevel)
+            throw new Exception("Prisoner is too dangerous");
+        
+        if (NumberOfPrisoners >= Capacity)
+            throw new Exception("Prison is full");
+
+        if (Prisoners.Contains(prisoner))
+            throw new Exception("Prisoner already exists in this prison");
+        
+        try
+        {
+            Prisoners.Add(prisoner);
+        
+            if (assignToCell)
+            {
+                var cell = Cells.FirstOrDefault(c => c.MaxCapacity > c.Prisoners.Count);
+                if (cell == null)
+                    throw new Exception("No available cells");
+                
+                AssignPrisonerToCell(prisoner, cell);
+            }
+        
+            _context.SaveChanges();
+        }
+        catch (Exception e)
+        {
+            Logger.Error("Error during adding prisoner to prison", e);
+            throw;
+        }
+        
     }
 
     public override void ReleasePrisoner(Prisoner prisoner)
     {
-        throw new NotImplementedException();
+        ArgumentNullException.ThrowIfNull(prisoner);
+        
+        if (!Prisoners.Contains(prisoner))
+            throw new Exception("Prisoner aren't in this prison");
+        
+        if (prisoner.Cell != null)
+        {
+            ChangePrisonerCell(prisoner, prisoner.Cell, true);    
+        }
+        
+        Prisoners.Remove(prisoner);
+        prisoner.Prison = null;
+        
+        try 
+        {
+            _context.Remove(prisoner);
+            _context.SaveChanges();
+        }
+        catch (Exception e)
+        {
+            Logger.Error("Error during releasing prisoner", e);
+            throw;
+        }
     }
 
     public override void CreateCell(int maxCapacity)
     {
-        throw new NotImplementedException();
+        try
+        {
+            var cell = new Cell(maxCapacity, this);
+            _context.Add(cell);
+            _context.SaveChanges();
+        }
+        catch (Exception e)
+        {
+            Logger.Error("Error during creating cell", e);
+            throw;
+        }
     }
 
     public override void DestroyCell(Cell cell)
     {
-        throw new NotImplementedException();
+        try
+        {
+            Cells.Remove(cell);
+            _context.Remove(cell);
+            _context.SaveChanges();
+        }
+        catch (Exception e)
+        {
+            Logger.Error("Error during destroying cell", e);
+            throw;
+        }
     }
 
     public override void AssignPrisonerToCell(Prisoner prisoner, Cell cell)
     {
-        throw new NotImplementedException();
+        ArgumentNullException.ThrowIfNull(cell);
+        ArgumentNullException.ThrowIfNull(prisoner);
+        if (prisoner.Cell != null)
+            throw new Exception("Prisoner already in cell");
+        
+        if (cell.MaxCapacity > cell.Prisoners.Count)
+        {
+            try
+            {
+                cell.Prisoners.Add(prisoner);
+                prisoner.Cell = cell;
+                _context.SaveChanges();
+            }catch (Exception e)
+            {
+                Logger.Error("Error during assigning prisoner to cell", e);
+                throw;
+            }
+        }
+        else
+        {
+            Logger.Warning("Cell is full");
+        } 
     }
 
     public override void ChangePrisonerCell(Prisoner prisoner, Cell cell, bool setNull = false)
     {
-        throw new NotImplementedException();
+        ArgumentNullException.ThrowIfNull(cell);
+        ArgumentNullException.ThrowIfNull(prisoner);
+        ArgumentNullException.ThrowIfNull(prisoner.Cell);
+        try 
+        {
+            if (setNull)
+            {
+                prisoner.Cell = null;
+                _context.SaveChanges();
+            }
+            else
+            {
+                if (prisoner.Cell == cell)
+                    return;
+
+                prisoner.Cell.Prisoners.Remove(prisoner);
+                AssignPrisonerToCell(prisoner, cell);
+            }
+
+            _context.SaveChanges();
+        }
+        catch (Exception e)
+        {
+            Logger.Error("Error during changing prisoner cell", e);
+            throw;
+        }
+    }
+    
+    public override void DestroyPrisonWithCells()
+    {
+        if (Prisoners.Count > 0)
+            throw new Exception("Cannot delete prison because it still has prisoners.");
+        
+        if (Contracts.Count > 0)
+            throw new Exception("Cannot delete prison because it still has active contracts.");
+
+        var context = DbContextProvider.Context;
+
+        try
+        {
+            foreach (var cell in Cells.ToList())
+            {
+                DestroyCell(cell);
+            }
+            
+            context.Remove(this);
+            context.SaveChanges(); 
+
+            Logger.Info($"Prison '{Name}' has been successfully deleted from the database.");
+        }
+        catch (Exception e)
+        {
+            Logger.Error("Error during deleting prison", e);
+            throw;
+        }
     }
 
     public override void AddContract(Contract contract)
     {
-        throw new NotImplementedException();
+        if (!Contracts.Contains(contract))
+        {
+            Contracts.Add(contract);
+            _context.SaveChanges();
+        }
     }
 
     public override void RemoveContract(Contract contract)
     {
-        throw new NotImplementedException();
+        if (Contracts.Contains(contract))
+        {
+            Contracts.Remove(contract);
+            _context.SaveChanges();
+        }
     }
 
-    public void SetSecurityLevel()
+    public void SetSecurityLevel(int level)
     {
-        throw new NotImplementedException();
+        if (level < 1 || level > 5)
+            throw new Exception("Security level must be between 1 and 5");
+        _securityLevel = level;
     }
 }

@@ -2,5 +2,5 @@ namespace PrisonArchitecture.Models.Prison;
 
 public interface IHighSecurityPrison
 {
-    void SetSecurityLevel();
+    void SetSecurityLevel(int level);
 }

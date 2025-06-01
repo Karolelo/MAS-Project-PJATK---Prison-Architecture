@@ -2,7 +2,10 @@ using NLog;
 
 using Logger = PrisonArchitecture.Utilities.Logger;
 using Microsoft.Extensions.DependencyInjection;
+using PrisonArchitecture.Models.Prison;
+using PrisonArchitecture.Models.Prison.Parking;
 using PrisonArchitecture.Models.Prisoners;
+using PrisonArchitecture.Models.Share;
 using PrisonArchitecture.Models.Workers;
 using PrisonArchitecture.Repos;
 using PrisonArchitecture.Utilities;
@@ -30,17 +33,33 @@ static class Program
             {
                 Console.WriteLine(worker.Name);
             }*/
-            HashSet<TypeOfPrisoner> hashSet = new HashSet<TypeOfPrisoner>();
+            /*HashSet<TypeOfPrisoner> hashSet = new HashSet<TypeOfPrisoner>();
             hashSet.Add(TypeOfPrisoner.DangerousPrisoner);
-            hashSet.Add(TypeOfPrisoner.PsychiatricPrisoner);
+            hashSet.Add(TypeOfPrisoner.PsychiatricPrisoner);*/
             
             /*Prisoner prisoner1 = new Prisoner("Karol", "Kowalski", new DateTime(2010, 10, 10),hashSet);
             prisoner1.AddSentence(new Sentence("Zabicie",new DateTime(2010, 10, 10),10));
             Console.WriteLine(prisoner1);*/
-           
+
+            /*FederalHighSecurityPrison prison = new FederalHighSecurityPrison("Nowe", 100,3)
+            {
+                Address = new Address("Obrzezna", "Krakow", "11-111")
+            };
+            prison.CreateCell(4);
+            prison.CreateCell(10);
+            prison.CreateCell(30);
+            prison.DestroyPrisonWithCells();*/
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
+            var context = DbContextProvider.Context;
+            var prison = new FederalHighSecurityPrison("Nowe", 100, 3);
+            var parking = new PrisonParking(prison, 40);
+            var car = new Car("Merol","Asdadasd");
+            parking.AddCar(car);
+            Console.WriteLine(parking);
             ApplicationConfiguration.Initialize();
+            parking.RemoveCar(car);
+            Console.WriteLine(parking);
             //new MainForm().Show();
             Application.Run();
         }
