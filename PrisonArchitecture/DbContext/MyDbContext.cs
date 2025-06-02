@@ -32,6 +32,10 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<PersonAbstract>()
+            .Property(p => p.Id)
+            .ValueGeneratedOnAdd();
+        
+        modelBuilder.Entity<PersonAbstract>()
             .HasDiscriminator<string>("PersonType")
             .HasValue<PrisonWorker>("PrisonWorker")
             .HasValue<Guard>("Guard")
@@ -96,6 +100,23 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
             .WithOne()
             .HasForeignKey("PrisonParkingId")
             .OnDelete(DeleteBehavior.SetNull);
+        
+        //Ciężkie 
+        modelBuilder.Entity<Group>()
+            .HasMany(g => g.Leaders)
+            .WithMany(p => p.Leaderships)
+            .UsingEntity<Dictionary<string, object>>(
+                "GroupLeader", 
+                j => j.HasOne<PrisonWorker>().WithMany().HasForeignKey("PrisonWorkerId"),
+                j => j.HasOne<Group>().WithMany().HasForeignKey("GroupId"));
+        
+        modelBuilder.Entity<Group>()
+            .HasMany(g => g.Members)
+            .WithMany(p => p.Memberships)
+            .UsingEntity<Dictionary<string, object>>(
+                "GroupMember", 
+                j => j.HasOne<PrisonWorker>().WithMany().HasForeignKey("PrisonWorkerId"),
+                j => j.HasOne<Group>().WithMany().HasForeignKey("GroupId"));
 
     }
     

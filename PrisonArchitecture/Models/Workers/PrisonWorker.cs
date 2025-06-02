@@ -2,10 +2,12 @@ using PrisonArchitecture.DbContext;
 using PrisonArchitecture.Models.Prison;
 
 namespace PrisonArchitecture.Models.Workers;
-//TODO przemysłeć czy też tu dać metody odpowiedzialne za zakonczenie pracy itd czy tylko te z kontraktem 
 public class PrisonWorker : PersonAbstract
 {
     public Contract? Contract { get; private set; }
+    
+    public List<Group> Memberships { get; private set; } = new List<Group>(); // Grupy, do których należy
+    public List<Group> Leaderships { get; private set; } = new List<Group>();
     public static int MinSalary { get; private set; } = 1000;
     
     protected PrisonWorker(string name, string surname, DateTime dateOfBirth) 
@@ -28,7 +30,7 @@ public class PrisonWorker : PersonAbstract
             throw new ArgumentException("Worker already has contract");
         }
         Contract = contract;
-        SaveToDatabase();
+        UpdateInDatabase();
     }
 
     public void RemoveContract()
@@ -54,6 +56,36 @@ public class PrisonWorker : PersonAbstract
         }
     
         MinSalary = newSalary;
+    }
+    
+    public void AddMembership(Group group)
+    {
+        if (!Memberships.Contains(group))
+        {
+            Memberships.Add(group);
+            UpdateInDatabase();
+        }
+    }
+
+    public void AddLeadership(Group group)
+    {
+        if (!Leaderships.Contains(group))
+        {
+            Leaderships.Add(group);
+            UpdateInDatabase();
+        }
+    }
+
+    public void RemoveMembership(Group group)
+    {
+        Memberships.Remove(group);
+        UpdateInDatabase();
+    }
+
+    public void RemoveLeadership(Group group)
+    {
+        Leaderships.Remove(group);
+        UpdateInDatabase();
     }
     
     public override string ToString()

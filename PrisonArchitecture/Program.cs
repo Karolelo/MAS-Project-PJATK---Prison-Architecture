@@ -45,21 +45,31 @@ static class Program
             {
                 Address = new Address("Obrzezna", "Krakow", "11-111")
             };
+            
             prison.CreateCell(4);
             prison.CreateCell(10);
             prison.CreateCell(30);
             prison.DestroyPrisonWithCells();*/
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
-            var context = DbContextProvider.Context;
+            /*var context = DbContextProvider.Context;
             var prison = new FederalHighSecurityPrison("Nowe", 100, 3);
             var parking = new PrisonParking(prison, 40);
             var car = new Car("Merol","Asdadasd");
             parking.AddCar(car);
             Console.WriteLine(parking);
+             parking.RemoveCar(car);
+            Console.WriteLine(parking);*/
+            /*Group group = new Group("Grupa");
+            PrisonWorker worker = new Guard("Jan", "Kowalski", new DateTime(2010, 10, 10));
+            PrisonWorker worker1 = new Guard("Karol", "Kowalski", new DateTime(2010, 10, 10));
+            group.AddMember(worker);
+            group.AddMember(worker1);
+            Console.WriteLine(group);
+            group.RemoveMember(worker);
+            worker.AddLeadership(group);
+            worker1.AddMembership(group);*/
             ApplicationConfiguration.Initialize();
-            parking.RemoveCar(car);
-            Console.WriteLine(parking);
             //new MainForm().Show();
             Application.Run();
         }
