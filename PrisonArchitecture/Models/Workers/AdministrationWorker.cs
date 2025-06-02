@@ -5,7 +5,6 @@ public class AdministrationWorker : PrisonWorker
     public AdministrationWorker(string name, string surname, DateTime dateOfBirth)
         : base(name, surname, dateOfBirth)
     {
-        SaveToDatabase();
     }
 
     public override string ToString()

@@ -26,7 +26,8 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
     {
         optionsBuilder.EnableSensitiveDataLogging()
             .LogTo(Console.WriteLine)
-            .UseSqlServer("Server=localhost,1433;Database=PrisonDb;User=sa;Password=Haslo1234*;TrustServerCertificate=True;");
+            .UseSqlServer(
+                "Server=localhost,1433;Database=PrisonDb;User=sa;Password=Haslo1234*;TrustServerCertificate=True;");
     }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)

@@ -69,8 +69,22 @@ static class Program
             group.RemoveMember(worker);
             worker.AddLeadership(group);
             worker1.AddMembership(group);*/
+            
+            Guard worker = new Guard("SSSSn", "KowalASski", new DateTime(2010, 10, 10));
+            worker.SaveToDatabase();
+            worker.GetGunLicencesAndBecomeArmedGuard();
+            Guard worker1 = new Guard("Karol", "Artion", new DateTime(2010, 10, 10));
+            worker1.SaveToDatabase();
+            worker1.GetGunLicencesAndBecomeArmedGuard();
+            Application.ApplicationExit += (sender, args) =>
+            {
+                DbContextProvider.Dispose();
+                GC.Collect();  
+                GC.WaitForPendingFinalizers(); 
+            };
+            
             ApplicationConfiguration.Initialize();
-            //new MainForm().Show();
+            new MainForm().Show();
             Application.Run();
         }
         catch (Exception e)

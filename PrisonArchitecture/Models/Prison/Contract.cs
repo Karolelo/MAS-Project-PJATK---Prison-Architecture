@@ -31,6 +31,7 @@ public class Contract : BasicEntity
         PrisonId = prison.Id;
         PrisonWorkerId = prisonWorker.Id;
         
+        prisonWorker.AddContract(this);
         Prison.AddContract(this);
         _context.SaveChanges();
         

@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using PrisonArchitecture.DbContext;
 
 namespace PrisonArchitecture.Utilities;
@@ -18,6 +19,7 @@ public static class DbContextProvider
     
     public static void Dispose()
     {
+        _context.Database.CloseConnection();
         _context?.Dispose();
         _context = null;
     }

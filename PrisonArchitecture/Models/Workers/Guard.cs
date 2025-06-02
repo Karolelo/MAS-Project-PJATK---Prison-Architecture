@@ -12,7 +12,6 @@ public class Guard: PrisonWorker
     public Guard(string name, string surname, DateTime dateOfBirth) :
         base(name, surname, dateOfBirth)
     {
-        SaveToDatabase();
     }
     public ArmedGuard GetGunLicencesAndBecomeArmedGuard(bool onlyForPistols = false)
     {
@@ -23,7 +22,8 @@ public class Guard: PrisonWorker
         }
         while (!_usedLicences.Add(licences));
 
-        return new ArmedGuard(this, licences,onlyForPistols);
+        var result = new ArmedGuard(this, licences,onlyForPistols);
+        return result;
     }
     
     
