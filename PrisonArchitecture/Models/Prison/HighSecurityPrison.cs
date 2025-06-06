@@ -10,6 +10,10 @@ public class HighSecurityPrison : Prison, IHighSecurityPrison
     [Range(1, 5)]
     private int _securityLevel;
     private readonly Microsoft.EntityFrameworkCore.DbContext _context = DbContextProvider.Context;
+    protected HighSecurityPrison()
+    {
+        
+    }
     public HighSecurityPrison(string name, Address address, int capacity) : base(name, address, capacity)
     {
         _securityLevel = 1;

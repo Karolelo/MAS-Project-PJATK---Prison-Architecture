@@ -35,12 +35,12 @@ static class Program
             }*/
             /*HashSet<TypeOfPrisoner> hashSet = new HashSet<TypeOfPrisoner>();
             hashSet.Add(TypeOfPrisoner.DangerousPrisoner);
-            hashSet.Add(TypeOfPrisoner.PsychiatricPrisoner);*/
+            hashSet.Add(TypeOfPrisoner.PsychiatricPrisoner);
             
-            /*Prisoner prisoner1 = new Prisoner("Karol", "Kowalski", new DateTime(2010, 10, 10),hashSet);
+            Prisoner prisoner1 = new Prisoner("Karol", "Kowalski", new DateTime(2010, 10, 10),hashSet);
             prisoner1.AddSentence(new Sentence("Zabicie",new DateTime(2010, 10, 10),10));
             Console.WriteLine(prisoner1);*/
-
+            
             /*FederalHighSecurityPrison prison = new FederalHighSecurityPrison("Nowe", 100,3)
             {
                 Address = new Address("Obrzezna", "Krakow", "11-111")
@@ -70,12 +70,12 @@ static class Program
             worker.AddLeadership(group);
             worker1.AddMembership(group);*/
             
-            Guard worker = new Guard("SSSSn", "KowalASski", new DateTime(2010, 10, 10));
+            /*Guard worker = new Guard("SSSSn", "KowalASski", new DateTime(2010, 10, 10));
             worker.SaveToDatabase();
             worker.GetGunLicencesAndBecomeArmedGuard();
             Guard worker1 = new Guard("Karol", "Artion", new DateTime(2010, 10, 10));
             worker1.SaveToDatabase();
-            worker1.GetGunLicencesAndBecomeArmedGuard();
+            worker1.GetGunLicencesAndBecomeArmedGuard();*/
             Application.ApplicationExit += (sender, args) =>
             {
                 DbContextProvider.Dispose();

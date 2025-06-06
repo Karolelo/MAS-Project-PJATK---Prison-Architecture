@@ -1,12 +1,27 @@
 using System.ComponentModel.DataAnnotations;
 using PrisonArchitecture.Models.Prisoners;
+using PrisonArchitecture.Models.Share;
 
 namespace PrisonArchitecture.Models.Prison;
 
-public class FederalHighSecurityPrison(string name, int capacity,int securityLevel) : FederalPrison(name, capacity), IHighSecurityPrison
+public class FederalHighSecurityPrison : FederalPrison, IHighSecurityPrison
 {
+    protected FederalHighSecurityPrison()
+    {
+    }
+
+    public FederalHighSecurityPrison(string name, Address address, int capacity,int securityLevel) : base(name, address, capacity)
+    {
+        _securityLevel = securityLevel;
+    }
+
+    public FederalHighSecurityPrison(string name, int capacity,int securityLevel) : base(name, capacity)
+    {
+        _securityLevel = securityLevel;
+    }
+
     [Range(1, 5)]
-    private int _securityLevel = securityLevel;
+    private int _securityLevel;
     public void SetSecurityLevel(int level)
     {
         if (level < 1 || level > 5)

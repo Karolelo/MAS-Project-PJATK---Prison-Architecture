@@ -11,6 +11,8 @@ public class Group : BasicEntity,IDataBaseOperations
     public string Name { get; set; }
     public List<PrisonWorker> Members { get; set; } = new List<PrisonWorker>();
     public List<PrisonWorker> Leaders { get; set; } = new List<PrisonWorker>();
+    
+    public List<String> Responsibilities { get; set; } = new List<String>();
 
     public Group(string name)
     {
@@ -56,6 +58,19 @@ public class Group : BasicEntity,IDataBaseOperations
     {
         if (!Leaders.Contains(person)) throw new InvalidOperationException("The person is not a leader.");
         Leaders.Remove(person);
+        UpdateInDatabase();
+    }
+
+    public void AddResponsibility(string responsibility)
+    {
+        if(!Responsibilities.Contains(responsibility))
+            Responsibilities.Add(responsibility);
+        UpdateInDatabase();
+    }
+
+    public void RemoveResponsibility(string responsibility)
+    {
+        Responsibilities.Remove(responsibility);
         UpdateInDatabase();
     }
 

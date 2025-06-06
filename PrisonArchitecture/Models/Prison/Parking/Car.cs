@@ -7,14 +7,16 @@ public class Car : BasicEntity,IDataBaseOperations
 {
     public string LicensePlate { get; set; }
     string Model { get; set; }
+    string Color { get; set; }
     
     protected Car()
     {
     }
-    public Car(string licensePlate, string model)
+    public Car(string licensePlate, string model,string color)
     {
         LicensePlate = licensePlate;
         Model = model;
+        Color = color;
         SaveToDatabase();
     }
     public void SaveToDatabase()

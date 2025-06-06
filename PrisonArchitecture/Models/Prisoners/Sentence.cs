@@ -7,13 +7,13 @@ public class Sentence : BasicEntity, IDataBaseOperations
 {
     public string Name { get; set; }
     public DateTime DateOfEstablishment { get; set; }
-    public int LengthOfPenaalty { get; set; }
+    public int LengthOfPenalty { get; set; }
 
-    public Sentence(string name, DateTime dateOfEstablishment, int lengthOfPenaalty)
+    public Sentence(string name, DateTime dateOfEstablishment, int lengthOfPenalty)
     {
         Name = name;
         DateOfEstablishment = dateOfEstablishment;
-        LengthOfPenaalty = lengthOfPenaalty;
+        LengthOfPenalty = lengthOfPenalty;
         SaveToDatabase();
     }
 

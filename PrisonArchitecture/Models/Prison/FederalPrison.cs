@@ -10,11 +10,23 @@ using PrisonArchitecture.Utilities;
 
 namespace PrisonArchitecture.Models.Prison;
 
-public class FederalPrison(string name,int capacity) : Prison(name,capacity)
+public class FederalPrison: Prison
 {
-   //private readonly Microsoft.EntityFrameworkCore.DbContext _context = new MyDbContext();
    private readonly Microsoft.EntityFrameworkCore.DbContext _context = DbContextProvider.Context;
-    public override void AddPrisoner(Prisoner prisoner, bool assignToCell = true)
+
+   protected FederalPrison()
+   {
+   }
+
+   public FederalPrison(string name, Address address, int capacity) : base(name, address, capacity)
+   {
+   }
+
+   public FederalPrison(string name, int capacity) : base(name, capacity)
+   {
+   }
+
+   public override void AddPrisoner(Prisoner prisoner, bool assignToCell = true)
     {
         ArgumentNullException.ThrowIfNull(prisoner);
     

@@ -28,7 +28,11 @@ public class ArmedGuard(string name, string surname, DateTime dateOfBirth)
         
         LicenceType = onlyForPistols ? Workers.LicenceType.Pistols : Workers.LicenceType.AllGuns;
     }
-    
+
+    public override string ToString()
+    {
+        return $"ArmedGuard: {Name} {Surname}, DOB: {DateOfBirth.ToShortDateString()}";
+    }
 }
 
 public enum LicenceType

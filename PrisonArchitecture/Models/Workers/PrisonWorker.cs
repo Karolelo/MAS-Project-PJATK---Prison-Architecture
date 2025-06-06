@@ -6,7 +6,7 @@ public class PrisonWorker : PersonAbstract
 {
     public Contract? Contract { get; private set; }
     
-    public List<Group> Memberships { get; private set; } = new List<Group>(); // Grupy, do których należy
+    public List<Group> Memberships { get; private set; } = new List<Group>(); 
     public List<Group> Leaderships { get; private set; } = new List<Group>();
     public static int MinSalary { get; private set; } = 1000;
     

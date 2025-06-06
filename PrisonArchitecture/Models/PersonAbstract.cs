@@ -14,12 +14,12 @@ public abstract class PersonAbstract : BasicEntity,IDataBaseOperations
     [Required]
     [MaxLength(50)]
     public string Surname { get; set; }
+
     [Range(0, 100)]
     public int Age
     {
-        get =>(int)(DateTime.Now.Subtract(DateOfBirth).TotalDays / 365);
+        get => (int)(DateTime.Now.Subtract(DateOfBirth).TotalDays / 365);
     }
-    //TODO zrobić adnotacje tutaj AgeAnnotation
     public DateTime DateOfBirth { get; set; }
     
     public void SaveToDatabase()

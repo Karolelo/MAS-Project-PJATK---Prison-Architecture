@@ -3,7 +3,9 @@ using PrisonArchitecture.Interfaces;
 using PrisonArchitecture.Models.Prisoners;
 
 namespace PrisonArchitecture.Models.Prison;
-
+//Nie tworzymy tutaj tylko w wiezieniu
+//Przynajmiej tak założyłem
+//Są metody w wiezieniu do tworzenia
 public class Cell : BasicEntity
 {
     [Required]

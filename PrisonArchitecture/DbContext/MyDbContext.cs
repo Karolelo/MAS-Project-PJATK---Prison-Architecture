@@ -62,7 +62,9 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
         
         modelBuilder.Entity<Prison>()
             .HasDiscriminator<string>("PrisonType")
-            .HasValue<FederalPrison>("FederalPrison");
+            .HasValue<FederalPrison>("FederalPrison")
+            .HasValue<HighSecurityPrison>("HighSecurityPrison")
+            .HasValue<FederalHighSecurityPrison>("FederalHighSecurityPrison");
 
         modelBuilder.Entity<Contract>()
             .HasOne(e => e.PrisonWorker)
@@ -101,8 +103,7 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
             .WithOne()
             .HasForeignKey("PrisonParkingId")
             .OnDelete(DeleteBehavior.SetNull);
-        
-        //Ciężkie 
+        //Rozdzielam te relacje na dwie tabele wiele do wiele, gdyz inaczej baza relacyjna ciezko to robi
         modelBuilder.Entity<Group>()
             .HasMany(g => g.Leaders)
             .WithMany(p => p.Leaderships)
@@ -150,7 +151,6 @@ public class MyDbContext : Microsoft.EntityFrameworkCore.DbContext
     {
         //var currentUserId = userIdAccessor.GetCurrentUserId(); jeśli to by było api i był system uwierzytelniani
         //można by pomyśleć o tym, żeby rozrózniać userów za pomocą koncówek http, tak to chyba jak starczy czasy
-        //zrobie serwis
         var currentUserId = "admin";
         
         var modifiedEntries = ChangeTracker.Entries()

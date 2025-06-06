@@ -6,16 +6,12 @@ namespace PrisonArchitecture.Models.Prison;
 
 public class Contract : BasicEntity
 {
-    //public Prison _prison { get; set; }
-    //public PrisonWorker _prisonWorker { get; set;}
-    //TODO pomysleć nad zmiana tych id na coś innego
     public int PrisonId { get; set; }
     public int PrisonWorkerId { get; set; }
     public Prison Prison { get; private set; }
     public PrisonWorker PrisonWorker { get; private set;}
     public int Salary { get; set; }
     public DateTime StartDate { get; set; }
-    public DateTime? EndDate { get; set; }
 
     private readonly Microsoft.EntityFrameworkCore.DbContext _context = DbContextProvider.Context;
     protected Contract()
@@ -36,7 +32,7 @@ public class Contract : BasicEntity
         _context.SaveChanges();
         
     }
-    //TODO spytać czy to jest okey 
+   
     public void Terminate()
     {
         _context.Remove(this);

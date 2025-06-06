@@ -7,7 +7,8 @@ using PrisonArchitecture.Models.Share;
 using PrisonArchitecture.Models.Workers;
 using PrisonArchitecture.Repos;
 using PrisonArchitecture.Utilities;
-
+//Będzie to jedyne klasa która przy tworzeniu nie dodaje się automatycznie do bazy, ze wzgledu, że dużo 
+//Jest customizacji i nie chce od razu więzienia zapsywać, mogę to zrobić ewentauknie metodą
 namespace PrisonArchitecture.Models.Prison;
 [Table("Prison")]
 public abstract class Prison : BasicEntity
@@ -25,7 +26,10 @@ public abstract class Prison : BasicEntity
     public List<Prisoner> Prisoners { get; set; } = new List<Prisoner>();
     public List<Contract> Contracts { get; set; } = new List<Contract>();
     public List<Cell> Cells { get; set; } = new List<Cell>();
-    
+    protected Prison()
+    {
+        
+    }
     protected Prison(string name, Address address, int capacity)
     {
         Name = name;
