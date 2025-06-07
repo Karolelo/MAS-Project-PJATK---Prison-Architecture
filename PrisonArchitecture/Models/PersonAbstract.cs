@@ -4,7 +4,6 @@ using PrisonArchitecture.Interfaces;
 using PrisonArchitecture.Utilities;
 
 namespace PrisonArchitecture.Models;
-//TODO Przemyśleć dodanie Adress
 [Table("Person")]
 public abstract class PersonAbstract : BasicEntity,IDataBaseOperations
 {
@@ -20,6 +19,7 @@ public abstract class PersonAbstract : BasicEntity,IDataBaseOperations
     {
         get => (int)(DateTime.Now.Subtract(DateOfBirth).TotalDays / 365);
     }
+    [AgeAnnotation(18)]
     public DateTime DateOfBirth { get; set; }
     
     public void SaveToDatabase()

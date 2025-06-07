@@ -21,7 +21,8 @@ public class PrisonWorkersManagement : IPrisonWorkersManagement
     {
         return Prisons
             .AsTracking()
-            .Include(e=>e.Contracts)
+            .Include(e => e.Contracts)
+            .ThenInclude(c => c.PrisonWorker)
             .ToList();
     }
 

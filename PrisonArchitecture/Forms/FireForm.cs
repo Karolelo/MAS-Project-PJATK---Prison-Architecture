@@ -8,7 +8,6 @@ namespace PrisonArchitecture.Forms;
 public partial class FireForm : Form
 {
     private readonly Prison _prison;
-    private readonly IPrisonWorkersManagement _prisonWorkersManagement;
     private ListViewItem _lastCheckedItem = null;
     private PrisonWorker _selectedWorker = null;
     
@@ -16,7 +15,6 @@ public partial class FireForm : Form
     {
         InitializeComponent();
         _prison = prison;
-        _prisonWorkersManagement = new PrisonWorkersManagement();
         LoadWorkers();
         listView1.ItemCheck += (s, e) =>
         {
@@ -32,8 +30,8 @@ public partial class FireForm : Form
 
     private void LoadWorkers()
     {
-       
-        var list = _prisonWorkersManagement.GetPrisonWorkersFromPrison(_prison);
+        //Spelnione wymaganie, jest brane z obiektu, nie niczego innego 
+        var list = _prison.Contracts.Select(e => e.PrisonWorker).ToList();
         foreach (var worker in list)
         {
             var item = new ListViewItem(worker.Name);

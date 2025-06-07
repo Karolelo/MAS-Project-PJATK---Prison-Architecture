@@ -76,6 +76,10 @@ static class Program
             Guard worker1 = new Guard("Karol", "Artion", new DateTime(2010, 10, 10));
             worker1.SaveToDatabase();
             worker1.GetGunLicencesAndBecomeArmedGuard();*/
+            
+            //PrisonWorkersManagement pwm = new PrisonWorkersManagement();
+            //List<PrisonWorker> workers = pwm.GetPrisons().Select(e=>e.Contracts.Select(c=>c.PrisonWorker)).SelectMany(e=>e).ToList();
+            //Console.WriteLine(workers.Count);
             Application.ApplicationExit += (sender, args) =>
             {
                 DbContextProvider.Dispose();
